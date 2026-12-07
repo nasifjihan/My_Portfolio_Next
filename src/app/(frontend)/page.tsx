@@ -6,18 +6,25 @@ import Portfolio from "@/components/Portfolio";
 import Reference from "@/components/Reference";
 import Resume from "@/components/Resume";
 import Skills from "@/components/Skills";
+import { getProjects, getReferences, getSiteSettings } from "@/lib/payload";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [site, projects, references] = await Promise.all([
+    getSiteSettings(),
+    getProjects(),
+    getReferences(),
+  ]);
+
   return (
     <main className="flex-1 space-y-40">
-      <Hero />
+      <Hero site={site} />
       <Features />
       <Skills />
-      <Portfolio />
+      <Portfolio projects={projects} />
       <Resume />
       <Certification />
-      <Reference />
-      <Contact />
+      <Reference references={references} />
+      <Contact site={site} />
     </main>
   );
 }

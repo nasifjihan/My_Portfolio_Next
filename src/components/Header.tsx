@@ -2,14 +2,17 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaBars, FaDownload, FaXmark } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import { NeoButton, NeoLink } from "@/components/ui/NeoButton";
-import { navLinks, sectionIds, site, socials } from "@/content/site";
+import { navLinks, sectionIds } from "@/content/site";
 import { cn } from "@/lib/cn";
+import type { SiteView } from "@/lib/payload";
+import { resolveSocialIcon } from "@/lib/social-icons";
 
-export default function Header() {
+export default function Header({ site }: { site: SiteView }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>(sectionIds[0]);
@@ -85,6 +88,14 @@ export default function Header() {
                   </li>
                 ))}
                 <li className="ml-7.5">
+                  <Link
+                    href="/about"
+                    className="duration-350ms text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand"
+                  >
+                    about
+                  </Link>
+                </li>
+                <li className="ml-7.5">
                   <NeoLink
                     className="h-fit px-5 py-4 text-[13px] text-brand hover:translate-y-0"
                     href={site.resumeUrl}
@@ -133,6 +144,11 @@ export default function Header() {
                         </li>
                       ))}
                       <li className="w-full px-5 leading-15">
+                        <Link href="/about" onClick={() => setIsMenuOpen(false)}>
+                          about
+                        </Link>
+                      </li>
+                      <li className="w-full px-5 leading-15">
                         <a href={site.resumeUrl} download onClick={() => setIsMenuOpen(false)}>
                           resume (pdf)
                         </a>
@@ -148,25 +164,28 @@ export default function Header() {
 
       <div className="fixed top-[35%] left-0 z-800 hidden flex-col 2xl:flex">
         <ul>
-          {socials.map(({ label, href, icon: Icon, className }) => (
-            <li
-              key={label}
-              className={cn(
-                "-ml-25 flex h-15 w-40 items-center justify-between p-4 transition-[margin] duration-300 ease-out focus-within:-ml-1.25 hover:-ml-1.25",
-                className,
-              )}
-            >
-              <a
-                className="flex w-full items-center justify-between text-white"
-                href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noopener noreferrer"
+          {site.socials.map((social) => {
+            const { icon: Icon, className } = resolveSocialIcon(social.label);
+            return (
+              <li
+                key={social.label}
+                className={cn(
+                  "-ml-25 flex h-15 w-40 items-center justify-between p-4 transition-[margin] duration-300 ease-out focus-within:-ml-1.25 hover:-ml-1.25",
+                  className,
+                )}
               >
-                {label}
-                <Icon size={30} aria-hidden />
-              </a>
-            </li>
-          ))}
+                <a
+                  className="flex w-full items-center justify-between text-white"
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                >
+                  {social.label}
+                  <Icon size={30} aria-hidden />
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>

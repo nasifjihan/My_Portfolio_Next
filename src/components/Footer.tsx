@@ -1,10 +1,15 @@
 "use cache";
 
+import { cacheTag } from "next/cache";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
-import { site } from "@/content/site";
+import { getSiteSettings } from "@/lib/payload";
+import { CONTENT_TAGS } from "@/lib/revalidate";
 
 export default async function Footer() {
+  cacheTag(CONTENT_TAGS.siteSettings);
+
+  const site = await getSiteSettings();
   const year = new Date().getFullYear();
 
   return (

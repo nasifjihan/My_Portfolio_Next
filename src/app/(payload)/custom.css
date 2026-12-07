@@ -1,0 +1,130 @@
+/* =============================================================================
+   Nasif Jihan — Admin theme
+   Brand-aligned overrides for the self-hosted Payload admin panel.
+
+   Payload injects all of its own styles inside `@layer payload-default`, so the
+   unlayered rules below win the cascade on their own — no `!important` and no
+   specificity hacks required.
+   ============================================================================= */
+
+:root {
+  --admin-brand: #ff014f;
+  --admin-brand-strong: #e00045;
+  --admin-brand-soft: #ff3a75;
+
+  /* Cool-grey neutral ramp. Payload derives every `--theme-elevation-*` value
+     from these tokens (inverting them for the dark theme), so re-declaring the
+     ramp here re-skins the whole panel coherently in both light and dark. */
+  --color-base-0: #ffffff;
+  --color-base-50: #f6f8fa;
+  --color-base-100: #eef2f6;
+  --color-base-150: #e4eaf0;
+  --color-base-200: #d8e0e8;
+  --color-base-250: #c9d3dd;
+  --color-base-300: #b7c3cf;
+  --color-base-350: #a3b1bf;
+  --color-base-400: #8e9dac;
+  --color-base-450: #7b8a9a;
+  --color-base-500: #687787;
+  --color-base-550: #5a6876;
+  --color-base-600: #4c5966;
+  --color-base-650: #414c58;
+  --color-base-700: #38424c;
+  --color-base-750: #313a43;
+  --color-base-800: #2a323a;
+  --color-base-850: #232a31;
+  --color-base-900: #1b2127;
+  --color-base-950: #14191e;
+  --color-base-1000: #0b0f13;
+}
+
+/* Subtle depth between the chrome (navigation) and the content surface. */
+html[data-theme="light"] {
+  --theme-bg: #eef2f6;
+}
+
+html[data-theme="dark"] {
+  --theme-bg: #0b0f13;
+}
+
+/* ---- Navigation ---------------------------------------------------------- */
+.nav {
+  background: var(--theme-elevation-0);
+  border-right: 1px solid var(--theme-border-color);
+}
+
+.nav-group__toggle {
+  color: var(--theme-elevation-500);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav__link-indicator {
+  background: var(--admin-brand);
+}
+
+.nav__link.active {
+  color: var(--admin-brand);
+}
+
+/* ---- Buttons ------------------------------------------------------------- */
+.btn--style-primary {
+  --bg-color: var(--admin-brand);
+  --hover-bg: var(--admin-brand-strong);
+  --color: #ffffff;
+  --hover-color: #ffffff;
+}
+
+.btn--style-secondary {
+  --hover-color: var(--admin-brand);
+  --hover-btn-border: 1px solid var(--admin-brand);
+}
+
+/* ---- Focus --------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--admin-brand);
+  outline-offset: 2px;
+}
+
+/* ---- Brand marks (login logo + navigation icon) -------------------------- */
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-logo__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--admin-brand);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-logo__word {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.admin-logo__accent {
+  color: var(--admin-brand);
+}
+
+.admin-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--admin-brand);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}

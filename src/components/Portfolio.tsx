@@ -10,11 +10,11 @@ import { NeoButton, NeoLink } from "@/components/ui/NeoButton";
 import { neoSurface } from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { projects, type Project } from "@/content/portfolio";
 import { cn } from "@/lib/cn";
+import type { ProjectView } from "@/lib/payload";
 
-export default function Portfolio() {
-  const [openProject, setOpenProject] = useState<Project | null>(null);
+export default function Portfolio({ projects }: { projects: ProjectView[] }) {
+  const [openProject, setOpenProject] = useState<ProjectView | null>(null);
 
   return (
     <Section id="portfolio">
@@ -143,6 +143,9 @@ export default function Portfolio() {
                       className="font-semibold"
                     >
                       VIEW PROJECT <FaChevronRight aria-hidden />
+                    </NeoLink>
+                    <NeoLink href={`/projects/${openProject.slug}`} className="font-semibold">
+                      READ CASE STUDY <FaChevronRight aria-hidden />
                     </NeoLink>
                   </div>
                 </div>

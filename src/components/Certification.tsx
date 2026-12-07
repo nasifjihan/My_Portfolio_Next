@@ -3,10 +3,12 @@ import Container from "@/components/ui/Container";
 import { neoSurface } from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { certifications } from "@/content/certifications";
 import { cn } from "@/lib/cn";
+import { getCertifications } from "@/lib/payload";
 
-export default function Certification() {
+export default async function Certification() {
+  const certifications = await getCertifications();
+
   return (
     <Section id="certification">
       <Container>

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { getSiteSettings } from "@/lib/payload";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const site = await getSiteSettings();
+
   return {
     name: `${site.name} — ${site.role}`,
     short_name: site.name,

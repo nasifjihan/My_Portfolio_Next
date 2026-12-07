@@ -2,9 +2,10 @@ import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { resume, resumeHeadings, type ResumeEntry } from "@/content/resume";
+import { resumeHeadings } from "@/content/resume";
+import { getResume, type ResumeView } from "@/lib/payload";
 
-function ResumeCard({ entry }: { entry: ResumeEntry }) {
+function ResumeCard({ entry }: { entry: ResumeView }) {
   return (
     <NeoCard className="group duration-350ms timeline-marker relative mb-8 reveal p-8 transition-[background,color] hover:bg-brand hover:bg-none hover:text-white xl:mb-10 xl:p-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -26,7 +27,9 @@ function ResumeCard({ entry }: { entry: ResumeEntry }) {
   );
 }
 
-export default function Resume() {
+export default async function Resume() {
+  const resume = await getResume();
+
   return (
     <Section id="resume">
       <Container>

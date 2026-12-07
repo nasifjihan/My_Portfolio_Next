@@ -8,27 +8,33 @@ import NeoCard from "@/components/ui/NeoCard";
 import { NeoButton } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { references } from "@/content/references";
 import { cn } from "@/lib/cn";
+import type { ReferenceView } from "@/lib/payload";
 
 const AUTOPLAY_MS = 3000;
-const total = references.length;
 
-export default function Reference() {
+export default function Reference({ references }: { references: ReferenceView[] }) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const total = references.length;
 
-  const goTo = useCallback((next: number) => {
-    setIndex(((next % total) + total) % total);
-  }, []);
+  const goTo = useCallback(
+    (next: number) => {
+      if (total === 0) return;
+      setIndex(((next % total) + total) % total);
+    },
+    [total],
+  );
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || total === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const id = window.setInterval(() => setIndex((current) => (current + 1) % total), AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [isPaused]);
+  }, [isPaused, total]);
+
+  if (total === 0) return null;
 
   return (
     <Section id="references">

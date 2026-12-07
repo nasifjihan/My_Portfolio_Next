@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { FaDownload } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import { NeoLink } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
-import { heroCopy, heroSocials, site } from "@/content/site";
+import { heroCopy } from "@/content/site";
+import type { SiteView } from "@/lib/payload";
+import { resolveSocialIcon } from "@/lib/social-icons";
 
 const TYPE_SPEED = 70;
 const DELETE_SPEED = 50;
@@ -67,10 +69,14 @@ function useTypewriter(words: readonly string[], enabled: boolean) {
 
 const label = "mt-[25px] mb-5 text-[15px] font-normal tracking-[2px] text-[#43474b]";
 
-export default function Hero() {
+export default function Hero({ site }: { site: SiteView }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const animated = useTypewriter(site.rotatingTaglines, !prefersReducedMotion);
-  const tagline = prefersReducedMotion ? site.rotatingTaglines[0] : animated;
+  const words = useMemo(
+    () => (site.heroTaglines.length > 0 ? site.heroTaglines : [site.tagline || site.role]),
+    [site.heroTaglines, site.tagline, site.role],
+  );
+  const animated = useTypewriter(words, !prefersReducedMotion);
+  const tagline = prefersReducedMotion ? (words[0] ?? "") : animated;
 
   return (
     <Section id="home" className="mt-0">
@@ -118,19 +124,23 @@ export default function Hero() {
             <div>
               <h4 className={label}>{heroCopy.socialLabel}</h4>
               <div className="flex gap-5">
-                {heroSocials.map(({ label: name, href, icon: Icon }) => (
-                  <NeoLink
-                    key={name}
-                    shape="circle"
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${site.name} on ${name}`}
-                    className="text-brand"
-                  >
-                    <Icon aria-hidden />
-                  </NeoLink>
-                ))}
+                {site.socials.map((social) => {
+                  const { icon: Icon } = resolveSocialIcon(social.label);
+                  const isMail = social.href.startsWith("mailto:");
+                  return (
+                    <NeoLink
+                      key={social.label}
+                      shape="circle"
+                      href={social.href}
+                      target={isMail ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      aria-label={`${site.name} on ${social.label}`}
+                      className="text-brand"
+                    >
+                      <Icon aria-hidden />
+                    </NeoLink>
+                  );
+                })}
               </div>
             </div>
           </div>

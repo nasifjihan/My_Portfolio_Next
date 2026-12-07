@@ -9,8 +9,8 @@ import NeoCard from "@/components/ui/NeoCard";
 import { NeoButton } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import type { SiteView } from "@/lib/payload";
 
 const contactSchema = z.object({
   fullname: z.string().trim().min(2, "Please enter your name."),
@@ -67,7 +67,7 @@ function Field({ name, label, error, fullWidth = false, children }: FieldProps) 
   );
 }
 
-export default function Contact() {
+export default function Contact({ site }: { site: SiteView }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [status, setStatus] = useState<FormStatus>({
