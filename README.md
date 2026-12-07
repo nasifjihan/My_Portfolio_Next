@@ -12,7 +12,7 @@ jQuery, no FontAwesome Kit, no third-party carousel, no client-side rendering fo
 
 | Concern | Choice |
 | --- | --- |
-| Framework | Next.js 16.4.2 (App Router, Turbopack, `cacheComponents`) |
+| Framework | Next.js 16.5.1 (App Router, Turbopack, `cacheComponents`) |
 | UI runtime | React 19.3.1 |
 | Language | TypeScript 5 (strict) |
 | Styling | Tailwind CSS 4 — CSS-first config via `@theme` tokens in `globals.css` |
