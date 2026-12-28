@@ -16,7 +16,7 @@ export default async function Certification() {
 
         <ul className="grid gap-4 lg:grid-cols-2">
           {certifications.map((item) => (
-            <li key={item.id} className={cn(neoSurface, "flex items-center gap-4 p-4")}>
+            <li key={item.id} className={cn(neoSurface, "relative flex items-center gap-4 p-4")}>
               {item.image && (
                 <Image
                   src={item.image}
@@ -33,7 +33,7 @@ export default async function Certification() {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-brand"
+                      className="transition-colors after:absolute after:inset-0 hover:text-brand"
                     >
                       {item.name}
                     </a>

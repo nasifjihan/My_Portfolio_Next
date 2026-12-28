@@ -55,7 +55,7 @@ export default async function AboutPage() {
               </div>
 
               {about.stats.length > 0 && (
-                <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <div className="mt-8 grid grid-cols-2 gap-4 sm:max-[900px]:grid-cols-4 xl:grid-cols-4">
                   {about.stats.map((stat) => (
                     <NeoCard key={stat.label} className="p-4 text-center">
                       <p className="text-[clamp(1.5rem,3vw,2rem)] font-bold text-brand">

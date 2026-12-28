@@ -63,7 +63,7 @@ export default function Header({ site }: { site: SiteView }) {
                         href={link.href}
                         data-active={isActive}
                         aria-current={isActive ? "true" : undefined}
-                        className="duration-350ms text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand data-[active=true]:text-brand"
+                        className="duration-350ms block py-3 text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand data-[active=true]:text-brand"
                       >
                         {link.label}
                       </Link>
@@ -86,7 +86,7 @@ export default function Header({ site }: { site: SiteView }) {
 
             <Dialog.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <Dialog.Trigger
-                className="block cursor-pointer text-2xl leading-none text-brand md:hidden"
+                className="-mr-3 block cursor-pointer p-3 text-2xl leading-none text-brand md:hidden"
                 aria-label="Open menu"
               >
                 <FaBars aria-hidden />
@@ -96,7 +96,7 @@ export default function Header({ site }: { site: SiteView }) {
                 <Dialog.Overlay className="fixed inset-0 z-1100 bg-black/25" />
                 <Dialog.Content
                   aria-describedby={undefined}
-                  className="fixed inset-y-0 left-0 z-1200 w-[min(50%,320px)] bg-white pt-7.5 shadow-2xl"
+                  className="fixed inset-y-0 left-0 z-1200 w-[min(50%,320px)] overflow-y-auto bg-white py-7.5 shadow-2xl"
                 >
                   <Dialog.Title className="sr-only">Site navigation</Dialog.Title>
                   <Dialog.Close asChild>
@@ -113,13 +113,22 @@ export default function Header({ site }: { site: SiteView }) {
                     <ul className="uppercase">
                       {navLinks.map((link) => (
                         <li key={link.href} className="w-full px-5 leading-15">
-                          <Link href={link.href} onClick={() => setIsMenuOpen(false)}>
+                          <Link
+                            className="block"
+                            href={link.href}
+                            onClick={() => setIsMenuOpen(false)}
+                          >
                             {link.label}
                           </Link>
                         </li>
                       ))}
                       <li className="w-full px-5 leading-15">
-                        <a href={site.resumeUrl} download onClick={() => setIsMenuOpen(false)}>
+                        <a
+                          className="block"
+                          href={site.resumeUrl}
+                          download
+                          onClick={() => setIsMenuOpen(false)}
+                        >
                           resume (pdf)
                         </a>
                       </li>

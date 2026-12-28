@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <Container>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-medium tracking-[1px] text-brand uppercase transition-opacity hover:opacity-70"
+            className="-my-2 inline-flex items-center gap-2 py-2 text-sm font-medium tracking-[1px] text-brand uppercase transition-opacity hover:opacity-70"
           >
             <FaArrowLeft aria-hidden /> All projects
           </Link>

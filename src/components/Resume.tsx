@@ -8,12 +8,12 @@ import { getResume, getSiteSettings, type ResumeView } from "@/lib/payload";
 export function ResumeCard({ entry, className }: { entry: ResumeView; className?: string }) {
   return (
     <NeoCard className={cn("relative reveal p-6", className)}>
-      <div className="flex items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
+        <div className="min-w-40 flex-1">
           <h3 className="text-xl">{entry.title}</h3>
           <p className="mt-1 text-sm text-ink-muted">{entry.year}</p>
         </div>
-        <span className="shrink-0 rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-brand shadow-neu">
+        <span className="rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] px-3 py-1.5 text-[13px] font-semibold text-brand shadow-neu">
           {entry.rate}
         </span>
       </div>

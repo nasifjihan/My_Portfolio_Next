@@ -133,13 +133,19 @@ export default function Contact({ site }: { site: SiteView }) {
                 {site.availability && <p className="text-base leading-7">{site.availability}</p>}
                 <p className="mt-3 text-base">
                   Phone:{" "}
-                  <a className="transition-colors hover:text-brand" href={`tel:${site.phone}`}>
+                  <a
+                    className="-my-1 inline-block py-1 transition-colors hover:text-brand"
+                    href={`tel:${site.phone}`}
+                  >
                     {site.phone}
                   </a>
                 </p>
                 <p className="text-base">
                   Email:{" "}
-                  <a className="transition-colors hover:text-brand" href={`mailto:${site.email}`}>
+                  <a
+                    className="-my-1 inline-block py-1 transition-colors hover:text-brand"
+                    href={`mailto:${site.email}`}
+                  >
                     {site.email}
                   </a>
                 </p>

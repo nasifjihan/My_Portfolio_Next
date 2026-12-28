@@ -80,11 +80,11 @@ export default function Hero({ site }: { site: SiteView }) {
 
   return (
     <Section id="home" className="mt-0">
-      <Container className="grid items-center gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(320px,430px)] min-[900px]:gap-x-[4%] min-[900px]:pt-10">
+      <Container className="grid items-center gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_min(37%,430px)] min-[900px]:gap-x-[4%] min-[900px]:pt-10">
         <div>
           <p className="mb-2 text-base tracking-[2px] uppercase">{site.heroEyebrow}</p>
 
-          <h1 className="text-[clamp(2rem,4.4vw,4.25rem)] leading-[1.08] font-bold">
+          <h1 className="text-[min(8.4vw,clamp(2rem,4.4vw,4.25rem))] leading-[1.08] font-bold">
             {heroCopy.greeting} <span className="text-brand">{site.name}</span>{" "}
             <span
               className="inline-block align-middle text-[clamp(1.5rem,3vw,2.75rem)]"
@@ -146,7 +146,7 @@ export default function Hero({ site }: { site: SiteView }) {
           </div>
         </div>
 
-        <div className="relative order-first mx-auto w-full max-w-100 min-[900px]:order-0 min-[900px]:mx-0 min-[900px]:justify-self-end">
+        <div className="relative order-first mx-auto w-full max-w-100 min-[900px]:order-0 min-[900px]:mx-0 min-[900px]:justify-self-end landscape:max-[900px]:max-w-[50svh]">
           <div className="mt-4 aspect-square w-full min-[900px]:mt-0">
             <div className="relative size-full animate-blob overflow-hidden shadow-neu after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_7px_rgba(255,255,255,0.42)]">
               <Image
