@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    messages: Message;
     projects: Project;
     resume: Resume;
     certifications: Certification;
@@ -80,6 +81,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    messages: MessagesSelect<false> | MessagesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     resume: ResumeSelect<false> | ResumeSelect<true>;
     certifications: CertificationsSelect<false> | CertificationsSelect<true>;
@@ -132,6 +134,26 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Messages from the contact form, newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  subject: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  message: string;
+  /**
+   * Tick and save when you have dealt with it.
+   */
+  read?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -293,6 +315,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
         relationTo: 'projects';
         value: number | Project;
       } | null)
@@ -357,6 +383,20 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  subject?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  read?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -562,7 +602,10 @@ export interface SiteSetting {
   basedIn?: string | null;
   employer?: string | null;
   jobTitle?: string | null;
-  formEndpoint?: string | null;
+  /**
+   * Shown in the contact section. Leave empty to hide it.
+   */
+  availability?: string | null;
   resume?: (number | null) | Media;
   socials?:
     | {
@@ -647,7 +690,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   basedIn?: T;
   employer?: T;
   jobTitle?: T;
-  formEndpoint?: T;
+  availability?: T;
   resume?: T;
   socials?:
     | T

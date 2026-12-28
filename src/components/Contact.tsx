@@ -3,24 +3,16 @@
 import Image from "next/image";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FaArrowRight } from "react-icons/fa6";
-import { z } from "zod";
+import { sendMessage } from "@/app/(frontend)/actions";
 import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import { NeoButton } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
+import { contactSchema, HONEYPOT, type ContactFields } from "@/lib/contact";
 import type { SiteView } from "@/lib/payload";
 
-const contactSchema = z.object({
-  fullname: z.string().trim().min(2, "Please enter your name."),
-  phone: z.string().trim().min(6, "Please enter a valid phone number."),
-  email: z.email("Please enter a valid email address."),
-  subject: z.string().trim().min(2, "Please enter a subject."),
-  message: z.string().trim().min(10, "Please write at least 10 characters."),
-});
-
-type ContactFields = z.infer<typeof contactSchema>;
 type FieldName = keyof ContactFields;
 type FormStatus = {
   state: "idle" | "sending" | "success" | "error";
@@ -34,8 +26,8 @@ const FIELDS: {
   autoComplete: string;
   fullWidth?: boolean;
 }[] = [
-  { name: "fullname", label: "YOUR NAME", type: "text", autoComplete: "name" },
-  { name: "phone", label: "PHONE NUMBER", type: "tel", autoComplete: "tel" },
+  { name: "name", label: "YOUR NAME", type: "text", autoComplete: "name" },
+  { name: "phone", label: "PHONE (OPTIONAL)", type: "tel", autoComplete: "tel" },
   { name: "email", label: "EMAIL", type: "email", autoComplete: "email", fullWidth: true },
   { name: "subject", label: "SUBJECT", type: "text", autoComplete: "off", fullWidth: true },
 ];
@@ -77,7 +69,7 @@ export default function Contact({ site }: { site: SiteView }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const raw = Object.fromEntries(new FormData(event.currentTarget)) as Record<FieldName, string>;
+    const raw = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
 
     const parsed = contactSchema.safeParse(raw);
     if (!parsed.success) {
@@ -94,30 +86,18 @@ export default function Contact({ site }: { site: SiteView }) {
     setErrors({});
     setStatus({ state: "sending", message: "Sending your message…" });
 
-    try {
-      const response = await fetch(site.formEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: parsed.data.fullname,
-          phone: parsed.data.phone,
-          email: parsed.data.email,
-          subject: parsed.data.subject,
-          message: parsed.data.message,
-        }),
-      });
+    // A rejected call (offline, or a page left open across a deploy) counts as not sent.
+    const sent = await sendMessage({ ...parsed.data, [HONEYPOT]: raw[HONEYPOT] }).catch(
+      () => false,
+    );
 
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-
+    if (sent) {
       setStatus({
         state: "success",
         message: "Message sent successfully. I will get back to you soon.",
       });
       formRef.current?.reset();
-    } catch {
+    } else {
       setStatus({
         state: "error",
         message: `Something went wrong. Please email me at ${site.email} instead.`,
@@ -128,7 +108,7 @@ export default function Contact({ site }: { site: SiteView }) {
   return (
     <Section id="contact">
       <Container>
-        <SectionHeading eyebrow="CONTACT" title="Contact With Me" centered />
+        <SectionHeading eyebrow="CONTACT" title="Contact Me" centered />
 
         <div className="flex flex-col gap-8 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:justify-between min-[900px]:gap-10">
           <div className="flex w-full min-[900px]:w-[38%]">
@@ -144,7 +124,7 @@ export default function Contact({ site }: { site: SiteView }) {
               <div className="mt-6 flex flex-1 flex-col space-y-2.5">
                 <h3 className="mb-2 text-[28px]">{site.name}</h3>
                 <p className="text-base">{site.role}</p>
-                <p className="text-base leading-7">I am available for freelance work.</p>
+                {site.availability && <p className="text-base leading-7">{site.availability}</p>}
                 <p className="mt-3 text-base">
                   Phone:{" "}
                   <a className="transition-colors hover:text-brand" href={`tel:${site.phone}`}>
@@ -196,7 +176,15 @@ export default function Contact({ site }: { site: SiteView }) {
                 </Field>
               </div>
 
-              <NeoButton type="submit" className="w-full font-semibold tracking-[1px] text-brand">
+              <div className="hidden" aria-hidden>
+                <input name={HONEYPOT} tabIndex={-1} autoComplete="off" />
+              </div>
+
+              <NeoButton
+                type="submit"
+                disabled={status.state === "sending"}
+                className="w-full font-semibold tracking-[1px] text-brand disabled:pointer-events-none disabled:opacity-60"
+              >
                 SEND MESSAGE <FaArrowRight aria-hidden />
               </NeoButton>
 

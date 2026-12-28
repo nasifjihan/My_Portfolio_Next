@@ -31,8 +31,6 @@ export const site = {
   basedIn: "Bangladesh",
   employer: "Multibrand Workshop Ltd",
   jobTitle: "Frontend Developer",
-  /** Formspree endpoint used by the contact form. */
-  formEndpoint: "https://formspree.io/f/xyzjoepp",
 } as const;
 
 export const heroCopy = {

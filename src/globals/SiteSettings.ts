@@ -106,9 +106,12 @@ export const SiteSettings: GlobalConfig = {
       type: "text",
     },
     {
-      name: "formEndpoint",
+      name: "availability",
       type: "text",
-      label: "Contact Form Endpoint",
+      defaultValue: "I am available for freelance work.",
+      admin: {
+        description: "Shown in the contact section. Leave empty to hide it.",
+      },
     },
     {
       name: "resume",

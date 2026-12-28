@@ -104,7 +104,6 @@ async function seedSiteSettings(payload: Payload) {
       basedIn: site.basedIn,
       employer: site.employer,
       jobTitle: site.jobTitle,
-      formEndpoint: site.formEndpoint,
       resume: resumeId,
       socials: socials.map((social) => ({ label: social.label, href: social.href })),
     },

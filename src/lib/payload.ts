@@ -91,7 +91,7 @@ export type SiteView = {
   basedIn: string;
   employer: string;
   jobTitle: string;
-  formEndpoint: string;
+  availability: string;
   resumeUrl: string;
   socials: SocialView[];
 };
@@ -161,7 +161,7 @@ export async function getSiteSettings(): Promise<SiteView> {
     basedIn: text(doc.basedIn),
     employer: text(doc.employer),
     jobTitle: text(doc.jobTitle),
-    formEndpoint: text(doc.formEndpoint),
+    availability: text(doc.availability),
     // Browsers ignore a link's `download` attribute across origins; this makes Blob send an attachment.
     resumeUrl: resume && `${resume}?download=1`,
     socials: (doc.socials ?? []).map((social) => ({ label: social.label, href: social.href })),

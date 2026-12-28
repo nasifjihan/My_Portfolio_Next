@@ -21,7 +21,7 @@ jQuery, no FontAwesome Kit, no third-party carousel, no client-side rendering fo
 | Fonts | `next/font/google` — Poppins, self-hosted and preloaded |
 | Animation | CSS keyframes + scroll-driven animations (`animation-timeline: view()`) |
 | Dialogs | Radix UI Dialog (mobile nav drawer) |
-| Forms | Zod 4 validation + Formspree POST |
+| Forms | Zod 4 validation + a Server Action that stores messages in the CMS |
 | CMS | Payload 3 — SQLite locally, Neon Postgres + Vercel Blob in production |
 | Package manager | npm |
 
@@ -41,8 +41,9 @@ Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `s
 - **Skills** — groups edited in the CMS, with an icon picked from each skill's name.
 - **Resume** — dual-column timeline (Education / Job Experience) with a fixed-offset rail.
 - **References** — a plain grid of quotes.
-- **Contact** — Zod-validated form (name, phone, email, subject, message) posting JSON to
-  Formspree, with per-field errors and an `aria-live` status region.
+- **Contact** — Zod-validated form (name, phone, email, subject, message) stored in
+  the CMS, with per-field errors and an `aria-live` status region. A hidden field catches bots, and at
+  most 20 messages an hour are accepted (`src/app/(frontend)/actions.ts`).
 - **Scroll-to-top** progress ring, rAF-throttled, with a real focusable button state.
 
 ---
@@ -116,7 +117,8 @@ Open <http://localhost:3000>.
 ## Configuration
 
 Site details, the hero text, skills, the About page, projects, resume, certifications and references are
-edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). The
+edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). Contact form messages
+arrive there under **Inbox → Messages**. The
 navigation still lives in `src/content/site.ts`. A skill gets its icon from its name; add new icons in
 `src/lib/skill-icons.ts`.
 

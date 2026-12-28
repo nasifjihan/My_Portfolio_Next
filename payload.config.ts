@@ -9,6 +9,7 @@ import { fileURLToPath } from "url";
 
 import { Certifications } from "./src/collections/Certifications.ts";
 import { MAX_UPLOAD_MB, Media } from "./src/collections/Media.ts";
+import { Messages } from "./src/collections/Messages.ts";
 import { Projects } from "./src/collections/Projects.ts";
 import { References } from "./src/collections/References.ts";
 import { Resume } from "./src/collections/Resume.ts";
@@ -56,7 +57,7 @@ export default buildConfig({
     },
   },
   // The order here is the order in the admin sidebar.
-  collections: [Projects, Resume, Certifications, References, Media, Users],
+  collections: [Messages, Projects, Resume, Certifications, References, Media, Users],
   globals: [Skills, SiteSettings, About],
   upload: {
     limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024 },

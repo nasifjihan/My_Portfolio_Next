@@ -28,9 +28,10 @@ const WEBSITE = [
 const STORAGE_LIMIT_MB = 1024;
 
 export default async function Dashboard({ payload }: { payload: Payload }) {
-  const [site, skills, counts, { docs: files }] = await Promise.all([
+  const [site, skills, unread, counts, { docs: files }] = await Promise.all([
     payload.findGlobal({ slug: "site-settings", depth: 0 }),
     payload.findGlobal({ slug: "skills", depth: 0 }),
+    payload.count({ collection: "messages", where: { read: { not_equals: true } } }),
     Promise.all(CONTENT.map(({ slug }) => payload.count({ collection: slug }))),
     payload.find({
       collection: "media",
@@ -54,6 +55,18 @@ export default async function Dashboard({ payload }: { payload: Payload }) {
           </a>
         )}
       </header>
+
+      <h2>Inbox</h2>
+      <ul className="dash__grid">
+        <li className="dash__card">
+          <span className="admin-ico admin-ico--messages" aria-hidden />
+          <span className="dash__count">{unread.totalDocs}</span>
+          <Link className="dash__link" href="/admin/collections/messages">
+            Messages
+          </Link>
+          <p>Unread, from your contact form</p>
+        </li>
+      </ul>
 
       <h2>Content</h2>
       <ul className="dash__grid">
