@@ -24,9 +24,12 @@ export default async function Skills() {
                   return (
                     <li
                       key={name}
-                      className="flex items-center gap-1.5 rounded-md bg-white/70 px-2.5 py-1 text-[13px] leading-5 font-medium"
+                      className="group flex items-center gap-1.5 rounded-md bg-white/70 px-2.5 py-1 text-[13px] leading-5 font-medium transition-colors hover:bg-white hover:text-brand"
                     >
-                      <Icon className="shrink-0 text-base text-ink-muted" aria-hidden />
+                      <Icon
+                        className="shrink-0 text-base text-ink-muted transition-colors group-hover:text-brand"
+                        aria-hidden
+                      />
                       {name}
                     </li>
                   );
