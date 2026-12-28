@@ -7,6 +7,9 @@ export const SiteSettings: GlobalConfig = {
   access: {
     read: () => true,
   },
+  admin: {
+    group: "Website",
+  },
   hooks: {
     afterChange: [() => revalidateContent([CONTENT_TAGS.siteSettings])],
   },

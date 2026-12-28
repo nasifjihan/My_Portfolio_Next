@@ -15,6 +15,8 @@ export const Users: CollectionConfig = {
     },
   },
   admin: {
+    // Nothing to manage here; the account page still shows the signed-in user.
+    hidden: true,
     useAsTitle: "email",
   },
   fields: [

@@ -7,6 +7,9 @@ export const About: GlobalConfig = {
   access: {
     read: () => true,
   },
+  admin: {
+    group: "Website",
+  },
   hooks: {
     afterChange: [() => revalidateContent([CONTENT_TAGS.about])],
   },

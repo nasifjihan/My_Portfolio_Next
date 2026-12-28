@@ -12,6 +12,7 @@ export const References: CollectionConfig = {
     afterDelete: [() => revalidateContent([CONTENT_TAGS.references])],
   },
   admin: {
+    group: "Content",
     useAsTitle: "name",
     defaultColumns: ["name", "designation", "company"],
   },

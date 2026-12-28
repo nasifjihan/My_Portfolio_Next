@@ -4,6 +4,7 @@ import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
 export const Resume: CollectionConfig = {
   slug: "resume",
+  labels: { singular: "Resume entry", plural: "Resume" },
   access: {
     read: () => true,
   },
@@ -12,6 +13,7 @@ export const Resume: CollectionConfig = {
     afterDelete: [() => revalidateContent([CONTENT_TAGS.resume])],
   },
   admin: {
+    group: "Content",
     useAsTitle: "title",
     defaultColumns: ["title", "category", "year", "order"],
   },

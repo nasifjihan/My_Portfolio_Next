@@ -2,6 +2,9 @@ import type { CollectionConfig } from "payload";
 
 import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
+/** Storage is Vercel Blob's free 1 GB, and Vercel itself rejects uploads over 4.5 MB. */
+export const MAX_UPLOAD_MB = 2;
+
 /** Media can be referenced from any content collection/global. */
 const MEDIA_TAGS = [
   CONTENT_TAGS.media,
@@ -21,7 +24,13 @@ export const Media: CollectionConfig = {
     afterChange: [() => revalidateContent(MEDIA_TAGS)],
     afterDelete: [() => revalidateContent(MEDIA_TAGS)],
   },
-  upload: true,
+  admin: {
+    group: "Website",
+    description: `JPG, PNG, WebP, AVIF or PDF, up to ${MAX_UPLOAD_MB} MB per file.`,
+  },
+  upload: {
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "application/pdf"],
+  },
   fields: [
     {
       name: "alt",

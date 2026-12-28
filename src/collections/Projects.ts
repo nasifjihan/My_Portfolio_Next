@@ -12,6 +12,7 @@ export const Projects: CollectionConfig = {
     afterDelete: [() => revalidateContent([CONTENT_TAGS.projects])],
   },
   admin: {
+    group: "Content",
     useAsTitle: "title",
     defaultColumns: ["title", "category", "order"],
   },

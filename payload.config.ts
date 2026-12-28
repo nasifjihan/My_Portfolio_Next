@@ -8,7 +8,7 @@ import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { Certifications } from "./src/collections/Certifications.ts";
-import { Media } from "./src/collections/Media.ts";
+import { MAX_UPLOAD_MB, Media } from "./src/collections/Media.ts";
 import { Projects } from "./src/collections/Projects.ts";
 import { References } from "./src/collections/References.ts";
 import { Resume } from "./src/collections/Resume.ts";
@@ -47,10 +47,20 @@ export default buildConfig({
         Logo: "/components/admin/Logo",
         Icon: "/components/admin/Icon",
       },
+      beforeNavLinks: ["/components/admin/NavBrand"],
+      providers: [{ path: "/components/admin/UploadGuard", clientProps: { maxMB: MAX_UPLOAD_MB } }],
+      views: {
+        dashboard: { Component: "/components/admin/Dashboard" },
+      },
     },
   },
-  collections: [Users, Media, Projects, Resume, Certifications, References],
+  // The order here is the order in the admin sidebar.
+  collections: [Projects, Resume, Certifications, References, Media, Users],
   globals: [SiteSettings, About],
+  upload: {
+    limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024 },
+    responseOnLimit: `This file is too big. The limit is ${MAX_UPLOAD_MB} MB.`,
+  },
   plugins: [
     vercelBlobStorage({
       // Disabled without a token, so local dev keeps writing uploads to disk.

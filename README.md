@@ -143,6 +143,11 @@ There is one account and no way to create, edit or delete users in the admin pan
 or password, change `ADMIN_EMAIL` / `ADMIN_PASSWORD` in Vercel and redeploy. Every deploy also signs the
 admin out.
 
+### Uploads
+
+Uploads can be JPG, PNG, WebP, AVIF or PDF, up to 2 MB each. The limit is `MAX_UPLOAD_MB` in
+`src/collections/Media.ts`. Keep it under 4.5 MB, which is the most Vercel accepts in one request.
+
 ### Deploying
 
 Vercel runs `vercel-build`, which applies new migrations from `src/migrations` and syncs the admin

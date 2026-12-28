@@ -1,6 +1,5 @@
 /* =============================================================================
    Nasif Jihan — Admin theme
-   Brand-aligned overrides for the self-hosted Payload admin panel.
 
    Payload injects all of its own styles inside `@layer payload-default`, so the
    unlayered rules below win the cascade on their own — no `!important` and no
@@ -9,8 +8,18 @@
 
 :root {
   --admin-brand: #ff014f;
+  /* White text on the brand pink is hard to read at 13px; this shade passes 4.5:1. */
   --admin-brand-strong: #e00045;
-  --admin-brand-soft: #ff3a75;
+  --admin-brand-stronger: #b80039;
+
+  --admin-card: #ffffff;
+  --admin-line: #e1e6ec;
+  --admin-link: #c9003e;
+  --admin-muted: #616d7a;
+
+  --style-radius-s: 8px;
+  --style-radius-m: 10px;
+  --style-radius-l: 12px;
 
   /* Cool-grey neutral ramp. Payload derives every `--theme-elevation-*` value
      from these tokens (inverting them for the dark theme), so re-declaring the
@@ -18,67 +27,318 @@
   --color-base-0: #ffffff;
   --color-base-50: #f6f8fa;
   --color-base-100: #eef2f6;
-  --color-base-150: #e4eaf0;
-  --color-base-200: #d8e0e8;
-  --color-base-250: #c9d3dd;
-  --color-base-300: #b7c3cf;
-  --color-base-350: #a3b1bf;
-  --color-base-400: #8e9dac;
-  --color-base-450: #7b8a9a;
-  --color-base-500: #687787;
-  --color-base-550: #5a6876;
-  --color-base-600: #4c5966;
-  --color-base-650: #414c58;
-  --color-base-700: #38424c;
-  --color-base-750: #313a43;
-  --color-base-800: #2a323a;
-  --color-base-850: #232a31;
-  --color-base-900: #1b2127;
-  --color-base-950: #14191e;
-  --color-base-1000: #0b0f13;
+  --color-base-150: #e1e6ec;
+  --color-base-200: #d3dae2;
+  --color-base-250: #c3ccd6;
+  --color-base-300: #b0bbc6;
+  --color-base-350: #9ba8b5;
+  --color-base-400: #75828f;
+  --color-base-450: #6b7885;
+  --color-base-500: #616d7a;
+  --color-base-550: #566270;
+  --color-base-600: #4a5561;
+  --color-base-650: #404a55;
+  --color-base-700: #363f49;
+  --color-base-750: #2e363f;
+  --color-base-800: #262d35;
+  --color-base-850: #20262d;
+  --color-base-900: #191e24;
+  --color-base-950: #14181d;
+  --color-base-1000: #0e1115;
+
+  /* Icons, shared by the sidebar and the dashboard. */
+  --ico-projects: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='7' x='3' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='14' rx='1'/%3E%3Crect width='7' height='7' x='3' y='14' rx='1'/%3E%3C/svg%3E");
+  --ico-resume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='7' rx='2'/%3E%3Cpath d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20'/%3E%3C/svg%3E");
+  --ico-certifications: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='6'/%3E%3Cpath d='M15.5 12.9 17 22l-5-3-5 3 1.5-9.1'/%3E%3C/svg%3E");
+  --ico-references: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5'/%3E%3C/svg%3E");
+  --ico-media: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/%3E%3C/svg%3E");
+  --ico-site-settings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 5h-7M10 5H3M21 12h-9M8 12H3M21 19h-5M12 19H3M14 3v4M8 10v4M16 17v4'/%3E%3C/svg%3E");
+  --ico-about: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
 }
 
-/* Subtle depth between the chrome (navigation) and the content surface. */
 html[data-theme="light"] {
-  --theme-bg: #eef2f6;
+  --theme-bg: #f3f5f8;
 }
 
 html[data-theme="dark"] {
-  --theme-bg: #0b0f13;
+  --theme-bg: #0e1115;
+  --theme-input-bg: #14181d;
+  --admin-card: #171c22;
+  --admin-line: #2a323b;
+  --admin-link: #ff7a9f;
+  --admin-muted: #9ba8b5;
 }
 
-/* ---- Navigation ---------------------------------------------------------- */
+/* ---- Icons --------------------------------------------------------------- */
+.admin-ico,
+.nav__link::before {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+#nav-projects,
+.admin-ico--projects {
+  --ico: var(--ico-projects);
+}
+#nav-resume,
+.admin-ico--resume {
+  --ico: var(--ico-resume);
+}
+#nav-certifications,
+.admin-ico--certifications {
+  --ico: var(--ico-certifications);
+}
+#nav-references,
+.admin-ico--references {
+  --ico: var(--ico-references);
+}
+#nav-media,
+.admin-ico--media {
+  --ico: var(--ico-media);
+}
+#nav-global-site-settings,
+.admin-ico--site-settings {
+  --ico: var(--ico-site-settings);
+}
+#nav-global-about,
+.admin-ico--about {
+  --ico: var(--ico-about);
+}
+
+/* ---- Sidebar: dark in both themes ---------------------------------------- */
+/* Payload's own pieces on the sidebar (toggles, log out) follow these tokens. */
+.nav,
+.template-default__nav-toggler-wrapper:has(
+  + .template-default--nav-hydrated.template-default--nav-open
+) {
+  --theme-text: #eef2f6;
+  --theme-bg: #14181d;
+  --theme-elevation-0: #14181d;
+  --theme-elevation-100: #232b33;
+  --theme-elevation-150: #323b45;
+  --theme-elevation-200: #55616d;
+  --theme-elevation-400: #8b98a5;
+  --theme-elevation-1000: #ffffff;
+}
+
 .nav {
-  background: var(--theme-elevation-0);
-  border-right: 1px solid var(--theme-border-color);
+  background: #14181d;
+  border-right: 1px solid #14181d;
+  color: #b9c3cd;
+}
+
+html[data-theme="dark"] .nav {
+  border-right-color: var(--admin-line);
+}
+
+.nav__scroll {
+  --nav-padding-block-start: 0px;
+  --nav-padding-inline-start: 12px;
+  --nav-padding-inline-end: 12px;
+}
+
+/* The empty header sits on top of the brand link. */
+.nav__header {
+  pointer-events: none;
+}
+
+.nav__mobile-close {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--app-header-height);
+  margin-bottom: 16px;
+  padding-left: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-group {
+  margin-bottom: 18px;
 }
 
 .nav-group__toggle {
-  color: var(--theme-elevation-500);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 10px;
+}
+
+.nav-group__label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav__link {
+  gap: 12px;
+  margin-bottom: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  transition: background-color 120ms;
+}
+
+.nav a.nav__link:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav__link:has(.nav__link-indicator) {
+  padding-left: 10px;
+  background: var(--admin-brand-strong);
+  color: #ffffff;
+}
+
+.nav a.nav__link:has(.nav__link-indicator):hover {
+  background: var(--admin-brand-stronger);
 }
 
 .nav__link-indicator {
-  background: var(--admin-brand);
+  display: none;
 }
 
-.nav__link.active {
-  color: var(--admin-brand);
+.nav__log-out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Payload shows only an icon, which is easy to miss. */
+.nav__log-out::after {
+  content: "Log out" / "";
+}
+
+/* The open sidebar pushes the page aside; without this, phones can scroll to it. */
+.template-default--nav-open {
+  overflow-x: clip;
+}
+
+/* Below this width the sidebar covers the screen and has its own close button.
+   Above it, the collapse button moves to the right of the brand. */
+@media (min-width: 769px) {
+  :root {
+    --nav-width: 248px;
+  }
+
+  .template-default__nav-toggler-wrapper:has(
+    + .template-default--nav-hydrated.template-default--nav-open
+  ) {
+    width: var(--nav-width);
+    justify-content: flex-end;
+    padding-right: 12px;
+    pointer-events: none;
+  }
+
+  .template-default__nav-toggler-wrapper:has(
+      + .template-default--nav-hydrated.template-default--nav-open
+    )
+    .template-default__nav-toggler {
+    pointer-events: auto;
+  }
+}
+
+/* ---- Top bar and page titles --------------------------------------------- */
+.step-nav__home {
+  width: 26px;
+  height: 26px;
+}
+
+.list-header__title,
+.doc-header__title {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
 }
 
 /* ---- Buttons ------------------------------------------------------------- */
+.btn {
+  --btn-font-weight: 600;
+  border-radius: 8px;
+}
+
 .btn--style-primary {
-  --bg-color: var(--admin-brand);
-  --hover-bg: var(--admin-brand-strong);
+  --bg-color: var(--admin-brand-strong);
+  --hover-bg: var(--admin-brand-stronger);
   --color: #ffffff;
   --hover-color: #ffffff;
 }
 
 .btn--style-secondary {
-  --hover-color: var(--admin-brand);
-  --hover-btn-border: 1px solid var(--admin-brand);
+  --btn-border: 1px solid var(--theme-elevation-250);
+  --hover-color: var(--admin-link);
+  --hover-btn-border: 1px solid var(--admin-link);
+}
+
+/* "Create New" is a grey pill in Payload; it is the main action of a list. */
+.list-create-new-doc__create-new-button {
+  --bg-color: var(--admin-brand-strong);
+  --hover-bg: var(--admin-brand-stronger);
+  --color: #ffffff;
+  --hover-color: #ffffff;
+}
+
+/* ---- Lists --------------------------------------------------------------- */
+.search-bar {
+  --search-bg: var(--admin-card);
+}
+
+.collection-list .table {
+  border: 1px solid var(--admin-line);
+  border-radius: var(--style-radius-l);
+  background: var(--admin-card);
+}
+
+.collection-list .table table {
+  border-spacing: 0;
+}
+
+.collection-list .table thead {
+  color: var(--admin-muted);
+}
+
+.collection-list .table td {
+  border-top: 1px solid var(--admin-line);
+}
+
+.collection-list .table tbody tr:nth-child(odd) {
+  background: none;
+}
+
+.collection-list .table tbody tr:hover {
+  background: var(--theme-elevation-50);
+}
+
+.collection-list .table td a {
+  color: var(--admin-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.collection-list .table td a:hover {
+  text-decoration: underline;
+}
+
+/* The larger corner radius would turn the small checkboxes into circles. */
+.checkbox-input__input {
+  border-radius: 4px;
 }
 
 /* ---- Focus --------------------------------------------------------------- */
@@ -87,24 +347,45 @@ html[data-theme="dark"] {
   outline-offset: 2px;
 }
 
-/* ---- Brand marks (login logo + navigation icon) -------------------------- */
+.nav :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---- Login --------------------------------------------------------------- */
+.login {
+  background: var(--theme-bg);
+}
+
+.login .template-minimal__wrap {
+  max-width: 420px;
+  padding: 36px 32px;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  background: var(--admin-card);
+}
+
+/* ---- Brand marks --------------------------------------------------------- */
 .admin-logo {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.admin-logo__mark {
+.admin-logo__mark,
+.admin-icon {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  background: var(--admin-brand-strong);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.admin-logo__mark {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--admin-brand);
-  color: #ffffff;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
 .admin-logo__word {
@@ -118,13 +399,162 @@ html[data-theme="dark"] {
 }
 
 .admin-icon {
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
   border-radius: 7px;
-  background: var(--admin-brand);
-  color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
+}
+
+/* ---- Dashboard ----------------------------------------------------------- */
+.dash {
+  padding: 24px var(--gutter-h) var(--spacing-view-bottom);
+}
+
+.dash p {
+  color: var(--admin-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dash h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.dash h2 {
+  margin: 32px 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dash__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dash__site {
+  padding: 9px 16px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 8px;
+  background: var(--admin-card);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dash__site:hover {
+  border-color: var(--admin-link);
+  color: var(--admin-link);
+}
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.dash__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--admin-line);
+  border-radius: var(--style-radius-l);
+  background: var(--admin-card);
+  transition: border-color 120ms;
+}
+
+.dash__card:hover {
+  border-color: var(--theme-elevation-350);
+}
+
+.dash__card .admin-ico {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 14px;
+  color: var(--admin-link);
+}
+
+.dash__count {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash__link {
+  margin-bottom: 2px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable. */
+.dash__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.dash__add {
+  position: relative;
+  margin-top: 14px;
+  color: var(--admin-link);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.dash__add:hover {
+  text-decoration: underline;
+}
+
+.dash__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dash progress {
+  width: 100%;
+  height: 6px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--theme-elevation-150);
+  appearance: none;
+}
+
+.dash progress::-webkit-progress-bar {
+  background: var(--theme-elevation-150);
+}
+
+.dash progress::-webkit-progress-value {
+  background: var(--admin-brand-strong);
+}
+
+.dash progress::-moz-progress-bar {
+  background: var(--admin-brand-strong);
+}
+
+/* No email service is set up, so a reset link would never arrive. The password
+   comes from ADMIN_PASSWORD instead. */
+.login a[href$="/forgot"] {
+  display: none;
 }

@@ -12,6 +12,7 @@ export const Certifications: CollectionConfig = {
     afterDelete: [() => revalidateContent([CONTENT_TAGS.certifications])],
   },
   admin: {
+    group: "Content",
     useAsTitle: "name",
     defaultColumns: ["name", "company", "date"],
   },
