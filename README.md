@@ -127,7 +127,7 @@ production once you have edited content there.
 
 ### Environment variables
 
-None are needed for `npm run dev`. Production needs all of them:
+None are needed for `npm run dev`. Production needs all of them except `RESEND_API_KEY`:
 
 | Variable                | Purpose                                                              |
 | ----------------------- | -------------------------------------------------------------------- |
@@ -136,6 +136,13 @@ None are needed for `npm run dev`. Production needs all of them:
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob, where uploads are stored                                |
 | `ADMIN_EMAIL`           | Email of the one admin account                                       |
 | `ADMIN_PASSWORD`        | Password of the one admin account                                    |
+| `RESEND_API_KEY`        | Emails you new contact messages; without it they only go to the inbox |
+
+### Email notifications
+
+New contact messages are emailed to the address in **Site Settings → Email** through [Resend](https://resend.com).
+Open the Resend account with that same address: without a verified domain, Resend only delivers to the
+account's own email. A failed email is logged in Vercel and the message stays in the inbox.
 
 ### Admin account
 
