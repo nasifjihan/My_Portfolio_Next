@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { FaBars, FaDownload, FaXmark } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import { NeoButton, NeoLink } from "@/components/ui/NeoButton";
-import { navLinks, sectionIds } from "@/content/site";
+import { navLinks } from "@/content/site";
 import { cn } from "@/lib/cn";
 import type { SiteView } from "@/lib/payload";
 import { resolveSocialIcon } from "@/lib/social-icons";
@@ -17,7 +17,6 @@ export default function Header({ site }: { site: SiteView }) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>(sectionIds[0]);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 200);
@@ -25,31 +24,6 @@ export default function Header({ site }: { site: SiteView }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => element !== null);
-
-    if (sections.length === 0) return;
-
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        const first = sectionIds.find((id) => visible.has(id));
-        if (first) setActiveId(first);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-
-    for (const section of sections) observer.observe(section);
-    return () => observer.disconnect();
-    // The header outlives page changes, so look the sections up again on each page.
-  }, [pathname]);
 
   return (
     <>
@@ -62,7 +36,7 @@ export default function Header({ site }: { site: SiteView }) {
         <Container className="flex h-full items-center justify-between">
           <Link
             className="block w-12 shrink-0 cursor-pointer"
-            href="/#home"
+            href="/"
             aria-label={`${site.name} — home`}
           >
             <Image
@@ -77,9 +51,12 @@ export default function Header({ site }: { site: SiteView }) {
 
           <div className="flex items-center">
             <nav aria-label="Primary">
-              <ul className="hidden items-center uppercase xl:flex">
+              <ul className="hidden items-center uppercase md:flex">
                 {navLinks.map((link) => {
-                  const isActive = pathname === "/" && link.href === `/#${activeId}`;
+                  // Project pages keep "projects" highlighted.
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/" && pathname.startsWith(`${link.href}/`));
                   return (
                     <li key={link.href} className="ml-7.5">
                       <Link
@@ -93,14 +70,6 @@ export default function Header({ site }: { site: SiteView }) {
                     </li>
                   );
                 })}
-                <li className="ml-7.5">
-                  <Link
-                    href="/about"
-                    className="duration-350ms text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand"
-                  >
-                    about
-                  </Link>
-                </li>
                 <li className="ml-7.5">
                   <NeoLink
                     className="h-fit px-5 py-4 text-[13px] text-brand hover:translate-y-0"
@@ -117,7 +86,7 @@ export default function Header({ site }: { site: SiteView }) {
 
             <Dialog.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <Dialog.Trigger
-                className="block cursor-pointer text-2xl leading-none text-brand xl:hidden"
+                className="block cursor-pointer text-2xl leading-none text-brand md:hidden"
                 aria-label="Open menu"
               >
                 <FaBars aria-hidden />
@@ -149,11 +118,6 @@ export default function Header({ site }: { site: SiteView }) {
                           </Link>
                         </li>
                       ))}
-                      <li className="w-full px-5 leading-15">
-                        <Link href="/about" onClick={() => setIsMenuOpen(false)}>
-                          about
-                        </Link>
-                      </li>
                       <li className="w-full px-5 leading-15">
                         <a href={site.resumeUrl} download onClick={() => setIsMenuOpen(false)}>
                           resume (pdf)

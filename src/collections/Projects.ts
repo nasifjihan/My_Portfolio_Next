@@ -103,6 +103,7 @@ export const Projects: CollectionConfig = {
       name: "order",
       type: "number",
       admin: {
+        description: "Lower numbers come first. The first 3 are on the home page.",
         position: "sidebar",
       },
     },

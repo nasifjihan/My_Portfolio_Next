@@ -2,11 +2,17 @@ import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/cn";
 import { getResume, getSiteSettings, type ResumeView } from "@/lib/payload";
 
-function ResumeCard({ entry }: { entry: ResumeView }) {
+export function ResumeCard({ entry, className }: { entry: ResumeView; className?: string }) {
   return (
-    <NeoCard className="group duration-350ms timeline-marker relative mb-8 reveal p-8 transition-[background,color] hover:bg-brand hover:bg-none hover:text-white xl:mb-10 xl:p-10">
+    <NeoCard
+      className={cn(
+        "group duration-350ms relative reveal p-8 transition-[background,color] hover:bg-brand hover:bg-none hover:text-white xl:p-10",
+        className,
+      )}
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-2xl">{entry.title}</h2>
@@ -54,7 +60,11 @@ export default async function Resume() {
                 {resume
                   .filter((entry) => entry.category === category)
                   .map((entry) => (
-                    <ResumeCard key={entry.id} entry={entry} />
+                    <ResumeCard
+                      key={entry.id}
+                      entry={entry}
+                      className="timeline-marker mb-8 xl:mb-10"
+                    />
                   ))}
               </div>
             </div>

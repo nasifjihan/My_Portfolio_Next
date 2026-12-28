@@ -1,9 +1,12 @@
 import Image from "next/image";
+import Certification from "@/components/Certification";
+import Reference from "@/components/Reference";
+import Resume from "@/components/Resume";
 import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { getAbout, getSiteSettings } from "@/lib/payload";
+import { getAbout, getReferences, getSiteSettings } from "@/lib/payload";
 
 export async function generateMetadata() {
   const about = await getAbout();
@@ -16,7 +19,11 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const [about, site] = await Promise.all([getAbout(), getSiteSettings()]);
+  const [about, site, references] = await Promise.all([
+    getAbout(),
+    getSiteSettings(),
+    getReferences(),
+  ]);
 
   return (
     <main className="flex-1">
@@ -86,6 +93,10 @@ export default async function AboutPage() {
           </Container>
         </Section>
       )}
+
+      <Resume />
+      <Certification />
+      <Reference references={references} />
     </main>
   );
 }

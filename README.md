@@ -20,7 +20,7 @@ jQuery, no FontAwesome Kit, no third-party carousel, no client-side rendering fo
 | Icons | `react-icons` (tree-shaken SVG imports only) |
 | Fonts | `next/font/google` — Poppins, self-hosted and preloaded |
 | Animation | CSS keyframes + scroll-driven animations (`animation-timeline: view()`) |
-| Dialogs | Radix UI Dialog (mobile nav drawer, project modal) |
+| Dialogs | Radix UI Dialog (mobile nav drawer) |
 | Forms | Zod 4 validation + Formspree POST |
 | CMS | Payload 3 — SQLite locally, Neon Postgres + Vercel Blob in production |
 | Package manager | npm |
@@ -32,17 +32,15 @@ Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `s
 
 ## Features
 
-- **Sticky header** with an `IntersectionObserver` scroll-spy that highlights the active section
-  (`aria-current` included) and a Radix drawer for mobile navigation.
+- **Home** (`/`) is short: hero, the first three projects, skills, the two latest jobs, contact.
+- **Projects** (`/projects`) lists every project; each card opens its case study at `/projects/<slug>`.
+- **About** (`/about`) has the biography, full resume, certifications and references.
+- **Sticky header** that highlights the current page, with a Radix drawer for mobile navigation.
 - **Hero** with a looping blob image, an animated inner ring, and a reduced-motion-aware typewriter
   cycling through roles.
-- **What I Do** — six service cards, three per row on desktop, with a lift-and-tint hover.
-- **Skills** — four grouped columns (Frontend, Backend, Tools, Design) with proficiency levels.
-- **Portfolio** — six projects in a responsive grid; each card opens a Radix dialog with the full
-  description, tech list, and features.
+- **Skills** — groups edited in the CMS, with an icon picked from each skill's name.
 - **Resume** — dual-column timeline (Education / Job Experience) with a fixed-offset rail and
   markers that tint on hover.
-- **Certifications** — twelve entries as linked rows with issuer logos.
 - **References** — autoplaying testimonial carousel that pauses on hover/focus and is disabled
   entirely under `prefers-reduced-motion`.
 - **Contact** — Zod-validated form (name, phone, email, subject, message) posting JSON to
@@ -57,7 +55,8 @@ Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `s
 src/
   app/
     layout.tsx        # fonts, metadata, viewport, Person JSON-LD, shell (Header/Footer/ScrollToTop)
-    page.tsx          # composes the sections in the original order
+    (frontend)/       # home, /projects, /projects/[slug], /about
+    (payload)/        # admin panel and its API
     globals.css       # @theme design tokens, base layer, scroll-driven utilities
     favicon.ico       # metadata file convention
     manifest.ts       # MetadataRoute.Manifest
@@ -75,8 +74,8 @@ public/
   resume.pdf
 ```
 
-Content lives in `src/content/*.ts` as typed arrays, so copy edits never require touching component
-code, and a wrong image path or missing field fails the build instead of the browser.
+Content lives in the CMS. `src/content/*.ts` holds the first version of it, which `npm run seed` copies
+in, and the navigation links.
 
 ### Server vs Client components
 
@@ -119,8 +118,8 @@ Open <http://localhost:3000>.
 ## Configuration
 
 Site details, the hero text, skills, the About page, projects, resume, certifications and references are
-edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). Services and the
-navigation still live in `src/content/*.ts`. A skill gets its icon from its name; add new icons in
+edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). The
+navigation still lives in `src/content/site.ts`. A skill gets its icon from its name; add new icons in
 `src/lib/skill-icons.ts`.
 
 `npm run seed` overwrites the matching CMS entries with `src/content/*`, so do not run it against

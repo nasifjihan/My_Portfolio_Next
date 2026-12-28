@@ -49,6 +49,7 @@ export const Resume: CollectionConfig = {
       name: "order",
       type: "number",
       admin: {
+        description: "Lower numbers come first. The first 2 jobs are on the home page.",
         position: "sidebar",
       },
     },

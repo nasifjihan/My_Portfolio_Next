@@ -43,10 +43,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <Section className="mt-12">
         <Container>
           <Link
-            href="/#portfolio"
+            href="/projects"
             className="inline-flex items-center gap-2 text-sm font-medium tracking-[1px] text-brand uppercase transition-opacity hover:opacity-70"
           >
-            <FaArrowLeft aria-hidden /> Back to portfolio
+            <FaArrowLeft aria-hidden /> All projects
           </Link>
 
           <div className="mt-8">
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </Section>
 
       {project.image && (
-        <Section className="mt-0">
+        <Section className="mt-10">
           <Container>
             <div className="relative aspect-16/9 w-full overflow-hidden rounded-[10px] shadow-neu">
               <Image

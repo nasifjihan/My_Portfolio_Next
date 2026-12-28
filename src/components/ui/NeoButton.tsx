@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 const neoButton =
@@ -20,11 +21,11 @@ export function NeoButton({ shape = "rounded", className, ...props }: NeoButtonP
   return <button type="button" className={cn(neoButton, shapes[shape], className)} {...props} />;
 }
 
-type NeoLinkProps = React.ComponentPropsWithoutRef<"a"> & {
+type NeoLinkProps = React.ComponentPropsWithoutRef<typeof Link> & {
   shape?: NeoButtonShape;
   className?: string;
 };
 
 export function NeoLink({ shape = "rounded", className, ...props }: NeoLinkProps) {
-  return <a className={cn(neoButton, shapes[shape], className)} {...props} />;
+  return <Link className={cn(neoButton, shapes[shape], className)} {...props} />;
 }

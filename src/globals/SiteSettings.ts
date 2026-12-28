@@ -60,7 +60,8 @@ export const SiteSettings: GlobalConfig = {
       required: true,
       defaultValue: "4+",
       admin: {
-        description: "Shown above “My Resume”. The About page has its own number under Stats.",
+        description:
+          "Shown on the home page and above the resume. The About page has its own number under Stats.",
       },
     },
     {
