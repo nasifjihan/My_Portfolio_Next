@@ -9,7 +9,7 @@ export default async function HomePage() {
   const site = await getSiteSettings();
 
   return (
-    <main className="flex-1 space-y-40">
+    <main className="flex-1">
       <Hero site={site} />
       <Portfolio />
       <Skills />

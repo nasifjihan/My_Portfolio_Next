@@ -24,7 +24,7 @@ export default async function Footer() {
             className="size-12 rounded-full"
           />
         </div>
-        <h4>{site.name}</h4>
+        <p className="font-semibold">{site.name}</p>
         <p className="mt-2">
           © {year}. All rights reserved by {site.name}.
         </p>

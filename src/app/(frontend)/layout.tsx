@@ -10,7 +10,7 @@ import "../globals.css";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -108,10 +108,7 @@ export default async function FrontendLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html
-      lang="en"
-      className={`${poppins.variable} h-full scroll-pt-[12vh] scroll-smooth antialiased`}
-    >
+    <html lang="en" className={`${poppins.variable} h-full scroll-pt-28 scroll-smooth antialiased`}>
       <body className="flex min-h-full flex-col bg-surface text-ink">
         <Header site={site} />
         {children}

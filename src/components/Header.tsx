@@ -19,7 +19,7 @@ export default function Header({ site }: { site: SiteView }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 200);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,8 +29,8 @@ export default function Header({ site }: { site: SiteView }) {
     <>
       <header
         className={cn(
-          "duration-350ms sticky top-0 z-1000 h-[10vh] min-h-18 bg-surface transition-[height,box-shadow]",
-          isScrolled && "h-[12vh] shadow-header max-[980px]:h-[10vh]",
+          "sticky top-0 z-1000 h-18 bg-surface transition-shadow duration-300 md:h-20",
+          isScrolled && "shadow-header",
         )}
       >
         <Container className="flex h-full items-center justify-between">
@@ -72,7 +72,7 @@ export default function Header({ site }: { site: SiteView }) {
                 })}
                 <li className="ml-7.5">
                   <NeoLink
-                    className="h-fit px-5 py-4 text-[13px] text-brand hover:translate-y-0"
+                    className="h-fit px-5 py-3 text-[13px] text-brand hover:translate-y-0"
                     href={site.resumeUrl}
                     download
                     aria-label="Download resume as PDF"

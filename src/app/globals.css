@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #ff014f;
-  --color-brand-soft: #ff3a75;
+  --color-brand: #d10040;
   --color-ink: #3c3e41;
-  --color-ink-muted: #656c78;
+  --color-ink-muted: #5b626d;
   --color-surface: #ecf0f3;
   --color-line: #d9dee2;
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --shadow-neu: 4px 4px 8px #cbcbcb, -4px -4px 8px #ffffff;
-  --shadow-header: -1px 11px 24px -11px rgb(0 0 0 / 0.75);
+  --shadow-header: 0 10px 24px -16px rgb(0 0 0 / 0.4);
   --animate-blob: blob 8s ease-in-out infinite 1s;
   --animate-caret: caret 1s steps(2, start) infinite;
 
@@ -81,7 +80,7 @@
     @media (prefers-reduced-motion: no-preference) {
       animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 28%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -89,7 +88,7 @@
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -117,7 +116,7 @@
     &::before {
       content: "";
       position: absolute;
-      top: 56px;
+      top: 34px;
       inset-inline-start: -41px;
       height: 12px;
       width: 12px;
@@ -125,17 +124,12 @@
       border-radius: 50%;
       background: #fff;
       z-index: 5;
-      transition: background 0.35s ease;
-    }
-
-    &:hover::before {
-      background: var(--color-brand-soft);
     }
 
     &::after {
       content: "";
       position: absolute;
-      top: 60px;
+      top: 38px;
       inset-inline-start: -34px;
       height: 5px;
       width: 28px;

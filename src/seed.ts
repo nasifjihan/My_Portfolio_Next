@@ -132,7 +132,6 @@ async function seedProjects(payload: Payload) {
         technologies: project.technologies.map((name) => ({ name })),
         features: project.features.map((name) => ({ name })),
         view: project.view,
-        totalLike: project.totalLike,
         order: index + 1,
       },
     );

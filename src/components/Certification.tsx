@@ -12,18 +12,12 @@ export default async function Certification() {
   return (
     <Section id="certification">
       <Container>
-        <SectionHeading eyebrow="MY COURSES & CERTIFICATIONS" title="Certification" centered />
+        <SectionHeading eyebrow="MY COURSES & CERTIFICATIONS" title="Certifications" centered />
 
-        <ul className="space-y-4">
+        <ul className="grid gap-4 lg:grid-cols-2">
           {certifications.map((item) => (
-            <li
-              key={`${item.name}-${item.date}`}
-              className={cn(
-                neoSurface,
-                "group duration-350ms flex flex-col gap-4 p-6 transition-[background,color] hover:bg-brand-soft hover:bg-none hover:text-white hover:shadow-none sm:flex-row sm:items-start sm:gap-5",
-              )}
-            >
-              <div className="flex min-w-0 shrink-0 gap-x-4">
+            <li key={item.id} className={cn(neoSurface, "flex items-center gap-4 p-4")}>
+              {item.image && (
                 <Image
                   src={item.image}
                   alt=""
@@ -31,22 +25,25 @@ export default async function Certification() {
                   height={48}
                   className="size-12 flex-none rounded-full bg-gray-50 object-cover"
                 />
-              </div>
-
-              <div className="flex grow flex-col justify-between gap-3">
-                <div className="flex flex-col justify-between gap-1 md:flex-row md:gap-4">
-                  <p className="text-sm font-semibold">{item.name}</p>
-                  <p className="text-sm font-semibold md:text-right">{item.company}</p>
-                </div>
-
-                <div className="flex flex-col justify-between gap-2 md:flex-row md:gap-4">
-                  <p className="text-xs break-all text-ink-muted group-hover:text-white md:truncate">
-                    <a href={item.link} target="_blank" rel="noopener noreferrer">
-                      {item.link}
+              )}
+              <div className="min-w-0">
+                <h3 className="text-[15px] leading-6">
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-brand"
+                    >
+                      {item.name}
                     </a>
-                  </p>
-                  <p className="text-xs text-ink-muted group-hover:text-white">{item.date}</p>
-                </div>
+                  ) : (
+                    item.name
+                  )}
+                </h3>
+                <p className="text-[13px] text-ink-muted">
+                  {[item.company, item.date].filter(Boolean).join(" · ")}
+                </p>
               </div>
             </li>
           ))}

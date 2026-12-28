@@ -26,7 +26,7 @@ export default async function Experience() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <NeoLink href="/about#resume" className="font-semibold text-brand">
             FULL RESUME <FaChevronRight aria-hidden />
           </NeoLink>

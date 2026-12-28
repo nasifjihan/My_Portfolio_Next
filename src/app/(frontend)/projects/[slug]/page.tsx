@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaArrowLeft, FaChevronRight, FaGithub, FaHeart } from "react-icons/fa6";
+import { FaArrowLeft, FaChevronRight, FaGithub } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import { NeoLink } from "@/components/ui/NeoButton";
@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             )}
           </div>
 
-          <aside className="min-[900px]:sticky min-[900px]:top-[14vh] min-[900px]:self-start">
+          <aside className="min-[900px]:sticky min-[900px]:top-28 min-[900px]:self-start">
             <NeoCard className="p-6">
               {project.technologies.length > 0 && (
                 <>
@@ -114,13 +114,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     ))}
                   </ul>
                 </>
-              )}
-
-              {project.totalLike && (
-                <div className="mt-6 flex items-center gap-2 text-sm text-ink-muted">
-                  <FaHeart aria-hidden />
-                  {project.totalLike} likes
-                </div>
               )}
 
               {project.view && (

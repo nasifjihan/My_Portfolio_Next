@@ -1,7 +1,6 @@
 export type Project = {
   id: number;
   category: string;
-  totalLike: string;
   title: string;
   subtitle: string;
   image: string;
@@ -15,7 +14,6 @@ export const projects: Project[] = [
   {
     id: 1,
     category: "APPLICATION",
-    totalLike: "600",
     title: "Happy Paws BD",
     subtitle: "Full-Stack Web Application for Pet Owners",
     image: "/image/Portfolio_image/portfolio1.jpg",
@@ -48,7 +46,6 @@ export const projects: Project[] = [
   {
     id: 9,
     category: "ECOMMERCE",
-    totalLike: "950",
     title: "Parts Bazar",
     subtitle: "E-Commerce Platform for Vehicle Parts & Accessories",
     image: "/image/Portfolio_image/portfolio8.jpg",
@@ -87,7 +84,6 @@ export const projects: Project[] = [
   {
     id: 2,
     category: "APPLICATION",
-    totalLike: "750",
     title: "Tournee en Mymensingh",
     subtitle: "A website for travel enthusiasts offering.",
     image: "/image/Portfolio_image/portfolio2.jpg",
@@ -119,7 +115,6 @@ export const projects: Project[] = [
   {
     id: 11,
     category: "AI CONTENT PLATFORM",
-    totalLike: "370",
     title: "Vocalize Pro",
     subtitle: "AI-Powered Content Generation & Social Media Management",
     image: "/image/Portfolio_image/portfolio7.jpg",
@@ -159,7 +154,6 @@ export const projects: Project[] = [
   {
     id: 10,
     category: "TECH BUSINESS",
-    totalLike: "480",
     title: "TechServe4U",
     subtitle: "Enterprise-Grade eCommerce Tech Solutions",
     image: "/image/Portfolio_image/portfolio9.jpg",
@@ -182,7 +176,6 @@ export const projects: Project[] = [
   {
     id: 3,
     category: "APPLICATION",
-    totalLike: "630",
     title: "Puppy",
     subtitle: "A website for purchasing various breeds puppies.",
     image: "/image/Portfolio_image/portfolio3.jpg",

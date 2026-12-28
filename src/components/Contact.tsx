@@ -131,7 +131,7 @@ export default function Contact({ site }: { site: SiteView }) {
         <SectionHeading eyebrow="CONTACT" title="Contact With Me" centered />
 
         <div className="flex flex-col gap-8 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:justify-between min-[900px]:gap-10">
-          <div className="mt-12.5 flex w-full min-[900px]:mt-0 min-[900px]:w-[38%]">
+          <div className="flex w-full min-[900px]:w-[38%]">
             <NeoCard className="flex h-full w-full flex-col p-7.5">
               <Image
                 src="/image/contact1.png"
@@ -142,7 +142,7 @@ export default function Contact({ site }: { site: SiteView }) {
               />
 
               <div className="mt-6 flex flex-1 flex-col space-y-2.5">
-                <h1 className="my-4 text-[35px] leading-[1.15]">{site.name}</h1>
+                <h3 className="mb-2 text-[28px]">{site.name}</h3>
                 <p className="text-base">{site.role}</p>
                 <p className="text-base leading-7">I am available for freelance work.</p>
                 <p className="mt-3 text-base">

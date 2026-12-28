@@ -3,6 +3,8 @@ import { cn } from "@/lib/cn";
 type SectionHeadingProps = {
   eyebrow: string;
   title: string;
+  /** "h1" for the one title of a page. */
+  as?: "h1" | "h2";
   centered?: boolean;
   className?: string;
 };
@@ -10,13 +12,14 @@ type SectionHeadingProps = {
 export default function SectionHeading({
   eyebrow,
   title,
+  as: Title = "h2",
   centered = false,
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("my-12", centered && "text-center", className)}>
-      <h4 className="text-base font-normal tracking-[2px] text-brand uppercase">{eyebrow}</h4>
-      <h1 className="text-[clamp(2rem,5vw,60px)] leading-[1.15] text-ink">{title}</h1>
+    <div className={cn("mb-8 md:mb-10", centered && "text-center", className)}>
+      <p className="text-sm tracking-[2px] text-brand uppercase">{eyebrow}</p>
+      <Title className="text-[clamp(1.75rem,3.6vw,44px)] leading-[1.2] text-ink">{title}</Title>
     </div>
   );
 }

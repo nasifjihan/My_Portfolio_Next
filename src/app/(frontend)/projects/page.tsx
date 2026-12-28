@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
     <main className="flex-1">
       <Section className="mt-12">
         <Container>
-          <SectionHeading eyebrow="Portfolio" title="All Projects" centered />
+          <SectionHeading as="h1" eyebrow="Portfolio" title="All Projects" centered />
           <ProjectGrid projects={projects} />
         </Container>
       </Section>

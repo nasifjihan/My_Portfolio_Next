@@ -7,27 +7,18 @@ import { getResume, getSiteSettings, type ResumeView } from "@/lib/payload";
 
 export function ResumeCard({ entry, className }: { entry: ResumeView; className?: string }) {
   return (
-    <NeoCard
-      className={cn(
-        "group duration-350ms relative reveal p-8 transition-[background,color] hover:bg-brand hover:bg-none hover:text-white xl:p-10",
-        className,
-      )}
-    >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <NeoCard className={cn("relative reveal p-6", className)}>
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-2xl">{entry.title}</h2>
-          <span>{entry.year}</span>
+          <h3 className="text-xl">{entry.title}</h3>
+          <p className="mt-1 text-sm text-ink-muted">{entry.year}</p>
         </div>
-        <div>
-          <span className="inline-block rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] px-7.5 py-4 font-bold text-brand shadow-neu transition-colors duration-500 group-hover:bg-brand-soft group-hover:bg-none group-hover:text-white group-hover:shadow-none">
-            {entry.rate}
-          </span>
-        </div>
+        <span className="shrink-0 rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-brand shadow-neu">
+          {entry.rate}
+        </span>
       </div>
 
-      <hr className="my-7.5 border border-[#e3e9ed] bg-[#e3e9ed]" />
-
-      <p className="duration-350ms text-[15px] leading-7 transition-colors">{entry.desc}</p>
+      <p className="mt-4 border-t border-line pt-4 text-[15px] leading-7">{entry.desc}</p>
     </NeoCard>
   );
 }
@@ -35,7 +26,7 @@ export function ResumeCard({ entry, className }: { entry: ResumeView; className?
 export default async function Resume() {
   const [resume, site] = await Promise.all([getResume(), getSiteSettings()]);
   const columns = [
-    { category: "education", title: "Education Quality", range: site.educationRange },
+    { category: "education", title: "Education", range: site.educationRange },
     { category: "experience", title: "Job Experience", range: site.experienceRange },
   ] as const;
 
@@ -51,20 +42,16 @@ export default async function Resume() {
         <div className="flex flex-col gap-8 min-[900px]:flex-row min-[900px]:gap-[5%] xl:gap-[6%]">
           {columns.map(({ category, title, range }) => (
             <div key={category} className="timeline-rail relative flex-1">
-              <div className="my-12 min-[900px]:pl-14">
-                <h4 className="text-base font-normal tracking-[2px] text-brand">{range}</h4>
-                <h1 className="text-[clamp(1.5rem,3vw,40px)] leading-[1.15] text-ink">{title}</h1>
+              <div className="mb-6 min-[900px]:pl-14">
+                <p className="text-sm tracking-[2px] text-brand">{range}</p>
+                <h3 className="text-2xl text-ink">{title}</h3>
               </div>
 
-              <div className="mx-auto max-w-[85%] max-[900px]:max-w-full min-[900px]:max-w-none min-[900px]:pr-2 min-[900px]:pl-14">
+              <div className="min-[900px]:pl-14">
                 {resume
                   .filter((entry) => entry.category === category)
                   .map((entry) => (
-                    <ResumeCard
-                      key={entry.id}
-                      entry={entry}
-                      className="timeline-marker mb-8 xl:mb-10"
-                    />
+                    <ResumeCard key={entry.id} entry={entry} className="timeline-marker mb-6" />
                   ))}
               </div>
             </div>

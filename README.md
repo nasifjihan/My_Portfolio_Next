@@ -39,10 +39,8 @@ Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `s
 - **Hero** with a looping blob image, an animated inner ring, and a reduced-motion-aware typewriter
   cycling through roles.
 - **Skills** — groups edited in the CMS, with an icon picked from each skill's name.
-- **Resume** — dual-column timeline (Education / Job Experience) with a fixed-offset rail and
-  markers that tint on hover.
-- **References** — autoplaying testimonial carousel that pauses on hover/focus and is disabled
-  entirely under `prefers-reduced-motion`.
+- **Resume** — dual-column timeline (Education / Job Experience) with a fixed-offset rail.
+- **References** — a plain grid of quotes.
 - **Contact** — Zod-validated form (name, phone, email, subject, message) posting JSON to
   Formspree, with per-field errors and an `aria-live` status region.
 - **Scroll-to-top** progress ring, rAF-throttled, with a real focusable button state.
@@ -84,7 +82,7 @@ need a browser API.
 
 | Server (HTML only)                                                             | Client (hydrated island)                      |
 | ------------------------------------------------------------------------------ | --------------------------------------------- |
-| `Hero`, `Features`, `Skills`, `Resume`, `Certification`, `Footer`, `SectionHeading` | `Header`, `Portfolio`, `Reference`, `Contact`, `ScrollToTop` |
+| `Portfolio`, `Skills`, `Experience`, `Resume`, `Certification`, `Reference`, `Footer` | `Header`, `Hero`, `Contact`, `ScrollToTop` |
 
 ---
 
@@ -184,7 +182,7 @@ so the neumorphic theme can be re-skinned from one place.
 
 ## Accessibility & performance notes
 
-- Reduced motion is honoured by the typewriter, the carousel, the reveal animations, and smooth
+- Reduced motion is honoured by the typewriter, the reveal animations, and smooth
   scrolling.
 - Focus states use `:focus-visible`; hover styling on interactive cards is mirrored with
   `group-focus-visible` so keyboard users get the same affordances.

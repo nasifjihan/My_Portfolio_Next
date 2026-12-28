@@ -95,11 +95,6 @@ export const Projects: CollectionConfig = {
         !value || /^https?:\/\//.test(value) || "Start the link with https://",
     },
     {
-      name: "totalLike",
-      type: "text",
-      label: "Total Likes",
-    },
-    {
       name: "order",
       type: "number",
       admin: {

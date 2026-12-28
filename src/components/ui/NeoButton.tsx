@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 const neoButton =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] font-medium text-ink shadow-neu transition-[background,color,translate] duration-300 hover:bg-none hover:bg-brand hover:text-white hover:-translate-y-2.5";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[linear-gradient(145deg,#e2e8ec,#ffffff)] font-medium text-ink shadow-neu transition-[background,color,translate] duration-300 hover:bg-none hover:bg-brand hover:text-white hover:-translate-y-0.5";
 
 const shapes = {
   rounded: "px-[25px] py-[18px]",

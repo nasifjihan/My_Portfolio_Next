@@ -6,7 +6,7 @@ import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { getAbout, getReferences, getSiteSettings } from "@/lib/payload";
+import { getAbout, getSiteSettings } from "@/lib/payload";
 
 export async function generateMetadata() {
   const about = await getAbout();
@@ -19,17 +19,13 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const [about, site, references] = await Promise.all([
-    getAbout(),
-    getSiteSettings(),
-    getReferences(),
-  ]);
+  const [about, site] = await Promise.all([getAbout(), getSiteSettings()]);
 
   return (
     <main className="flex-1">
       <Section className="mt-12">
         <Container>
-          <SectionHeading eyebrow={about.eyebrow || "ABOUT ME"} title={about.heading} />
+          <SectionHeading as="h1" eyebrow={about.eyebrow || "ABOUT ME"} title={about.heading} />
 
           <div className="flex flex-col gap-10 min-[900px]:flex-row min-[900px]:items-start min-[900px]:gap-[5%]">
             {about.image && (
@@ -82,7 +78,7 @@ export default async function AboutPage() {
 
             <div className="grid grid-cols-1 gap-[35px] sm:grid-cols-2">
               {about.highlights.map((item) => (
-                <NeoCard key={item.title} className="p-8">
+                <NeoCard key={item.title} className="p-6">
                   <h3 className="text-xl text-ink">{item.title}</h3>
                   {item.desc && (
                     <p className="mt-3 text-[15px] leading-7 text-ink-muted">{item.desc}</p>
@@ -96,7 +92,7 @@ export default async function AboutPage() {
 
       <Resume />
       <Certification />
-      <Reference references={references} />
+      <Reference />
     </main>
   );
 }

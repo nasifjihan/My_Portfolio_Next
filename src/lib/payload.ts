@@ -34,7 +34,6 @@ export type ProjectView = {
   features: string[];
   view: string;
   github: string;
-  totalLike: string;
 };
 
 export type ResumeView = {
@@ -131,7 +130,6 @@ function mapProject(doc: ProjectDoc): ProjectView {
     features: (doc.features ?? []).map((item) => item.name),
     view: text(doc.view),
     github: text(doc.github),
-    totalLike: text(doc.totalLike),
   };
 }
 

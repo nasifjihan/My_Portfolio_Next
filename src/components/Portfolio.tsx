@@ -15,7 +15,7 @@ export default async function Portfolio() {
         <SectionHeading eyebrow="Portfolio" title="Featured Projects" centered />
         <ProjectGrid projects={projects.slice(0, 3)} />
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <NeoLink href="/projects" className="font-semibold text-brand">
             ALL PROJECTS <FaChevronRight aria-hidden />
           </NeoLink>

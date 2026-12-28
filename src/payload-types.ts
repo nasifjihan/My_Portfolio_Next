@@ -162,7 +162,9 @@ export interface Project {
    * Leave empty to hide the link, for example for a private repository.
    */
   github?: string | null;
-  totalLike?: string | null;
+  /**
+   * Lower numbers come first. The first 3 are on the home page.
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -201,6 +203,9 @@ export interface Resume {
   title: string;
   desc?: string | null;
   rate?: string | null;
+  /**
+   * Lower numbers come first. The first 2 jobs are on the home page.
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -378,7 +383,6 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   view?: T;
   github?: T;
-  totalLike?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -546,7 +550,7 @@ export interface SiteSetting {
   heroEyebrow?: string | null;
   heroIntro?: string | null;
   /**
-   * Shown above “My Resume”. The About page has its own number under Stats.
+   * Shown on the home page and above the resume. The About page has its own number under Stats.
    */
   yearsOfExperience: string;
   educationRange?: string | null;

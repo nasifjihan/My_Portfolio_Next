@@ -82,7 +82,7 @@ export default function Hero({ site }: { site: SiteView }) {
     <Section id="home" className="mt-0">
       <Container className="grid items-center gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(320px,430px)] min-[900px]:gap-x-[4%] min-[900px]:pt-10">
         <div>
-          <h3 className="text-base font-light tracking-[2px] uppercase">{site.heroEyebrow}</h3>
+          <p className="mb-2 text-base tracking-[2px] uppercase">{site.heroEyebrow}</p>
 
           <h1 className="text-[clamp(2rem,4.4vw,4.25rem)] leading-[1.08] font-bold">
             {heroCopy.greeting} <span className="text-brand">{site.name}</span>{" "}
@@ -109,7 +109,7 @@ export default function Hero({ site }: { site: SiteView }) {
 
           <div className="mt-3 flex flex-wrap items-start gap-x-10 gap-y-6">
             <div>
-              <h4 className={label}>{heroCopy.resumeLabel}</h4>
+              <p className={label}>{heroCopy.resumeLabel}</p>
               <NeoLink
                 href={site.resumeUrl}
                 download
@@ -122,7 +122,7 @@ export default function Hero({ site }: { site: SiteView }) {
             </div>
 
             <div>
-              <h4 className={label}>{heroCopy.socialLabel}</h4>
+              <p className={label}>{heroCopy.socialLabel}</p>
               <div className="flex gap-5">
                 {site.socials.map((social) => {
                   const { icon: Icon } = resolveSocialIcon(social.label);
