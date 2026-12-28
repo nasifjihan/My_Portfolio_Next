@@ -13,7 +13,7 @@ export default async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mb-10">
+    <footer className="mb-5">
       <Container className="mt-20 text-center">
         <div className="mx-auto mt-5 mb-2 w-12 cursor-pointer">
           <Image
@@ -25,7 +25,8 @@ export default async function Footer() {
           />
         </div>
         <p className="font-semibold">{site.name}</p>
-        <p className="mt-2">
+        {/* On phones the side padding keeps this clear of the scroll-to-top button. */}
+        <p className="mt-2 px-14 text-balance sm:px-0">
           © {year}. All rights reserved by {site.name}.
         </p>
       </Container>
