@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { sendMessage } from "@/app/(frontend)/actions";
 import Container from "@/components/ui/Container";
@@ -61,6 +61,12 @@ function Field({ name, label, error, fullWidth = false, children }: FieldProps) 
 
 export default function Contact({ site }: { site: SiteView }) {
   const formRef = useRef<HTMLFormElement>(null);
+  // Until the script runs, the browser would submit by itself: message in the URL, nothing sent.
+  const isReady = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [status, setStatus] = useState<FormStatus>({
     state: "idle",
@@ -182,7 +188,7 @@ export default function Contact({ site }: { site: SiteView }) {
 
               <NeoButton
                 type="submit"
-                disabled={status.state === "sending"}
+                disabled={!isReady || status.state === "sending"}
                 className="w-full font-semibold tracking-[1px] text-brand disabled:pointer-events-none disabled:opacity-60"
               >
                 SEND MESSAGE <FaArrowRight aria-hidden />
