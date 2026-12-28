@@ -46,17 +46,17 @@ export const heroCopy = {
 } as const;
 
 export const navLinks = [
-  { label: "home", href: "#home" },
-  { label: "features", href: "#features" },
-  { label: "skills", href: "#skills" },
-  { label: "portfolio", href: "#portfolio" },
-  { label: "resume", href: "#resume" },
-  { label: "certification", href: "#certification" },
-  { label: "references", href: "#references" },
-  { label: "contact", href: "#contact" },
+  { label: "home", href: "/#home" },
+  { label: "features", href: "/#features" },
+  { label: "skills", href: "/#skills" },
+  { label: "portfolio", href: "/#portfolio" },
+  { label: "resume", href: "/#resume" },
+  { label: "certification", href: "/#certification" },
+  { label: "references", href: "/#references" },
+  { label: "contact", href: "/#contact" },
 ] as const;
 
-export const sectionIds = navLinks.map((link) => link.href.slice(1));
+export const sectionIds = navLinks.map((link) => link.href.replace("/#", ""));
 
 export const socials: SocialLink[] = [
   {

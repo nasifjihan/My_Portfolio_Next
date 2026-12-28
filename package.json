@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "payload run src/deploy-db.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx src/seed.ts",

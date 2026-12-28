@@ -27,6 +27,11 @@ const dirname = path.dirname(filename);
 const databaseURI = process.env.DATABASE_URI || "file:./payload.db";
 const isPostgres = /^postgres(ql)?:\/\//.test(databaseURI);
 
+// The fallback secret below is in the source code, so anyone who reads it could forge an admin login.
+if (!process.env.PAYLOAD_SECRET && process.env.NODE_ENV === "production") {
+  throw new Error("PAYLOAD_SECRET is not set. Add a long random value to the environment.");
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -53,7 +58,9 @@ export default buildConfig({
       // Keep the Media schema identical whether or not Blob is enabled, so
       // migrations generated locally stay valid against production.
       alwaysInsertFields: true,
-      collections: { media: true },
+      // Media is public, so link straight to Blob's CDN instead of proxying each
+      // file through a serverless function.
+      collections: { media: { disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
   ],
@@ -63,7 +70,11 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "src/payload-types.ts"),
   },
   db: isPostgres
-    ? postgresAdapter({ pool: { connectionString: databaseURI } })
+    ? postgresAdapter({
+        pool: { connectionString: databaseURI },
+        // Postgres only changes through `src/migrations`, never from a local dev or seed run.
+        push: false,
+      })
     : sqliteAdapter({ client: { url: databaseURI } }),
   sharp,
 });

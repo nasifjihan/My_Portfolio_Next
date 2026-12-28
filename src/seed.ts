@@ -8,7 +8,13 @@
  */
 import fs from "fs";
 import path from "path";
-import { getPayload } from "payload";
+import {
+  getPayload,
+  type CollectionSlug,
+  type Payload,
+  type RequiredDataFromCollectionSlug,
+  type Where,
+} from "payload";
 
 import config from "../payload.config";
 import { certifications } from "./content/certifications";
@@ -20,7 +26,7 @@ import { site, socials } from "./content/site";
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 /** Cache of basename -> media id so shared images are uploaded only once. */
-const mediaCache = new Map<string, number | string>();
+const mediaCache = new Map<string, number>();
 
 function slugify(value: string): string {
   return value
@@ -39,7 +45,7 @@ function resolvePublicFile(publicPath: string): string {
 }
 
 /** Upload a file from `public/` into the media collection (skips duplicates). */
-async function importMedia(payload: any, publicPath: string, alt: string) {
+async function importMedia(payload: Payload, publicPath: string, alt: string) {
   const filename = path.basename(publicPath);
   const cached = mediaCache.get(filename);
   if (cached !== undefined) return cached;
@@ -67,15 +73,21 @@ async function importMedia(payload: any, publicPath: string, alt: string) {
 }
 
 /** Update the first matching document, otherwise create it. */
-async function upsert(payload: any, collection: string, where: any, data: any) {
+async function upsert<T extends CollectionSlug>(
+  payload: Payload,
+  collection: T,
+  where: Where,
+  data: RequiredDataFromCollectionSlug<T>,
+) {
   const found = await payload.find({ collection, where, limit: 1 });
   if (found.docs.length > 0) {
-    return payload.update({ collection, id: found.docs[0].id, data });
+    // TypeScript cannot match the generic full record to its own partial type.
+    return payload.update({ collection, id: found.docs[0].id, data: data as never });
   }
   return payload.create({ collection, data });
 }
 
-async function seedSiteSettings(payload: any) {
+async function seedSiteSettings(payload: Payload) {
   const resumeId = await importMedia(payload, "/image/Nasif Resume New.pdf", "Nasif Jihan — Resume / CV");
 
   await payload.updateGlobal({
@@ -101,7 +113,7 @@ async function seedSiteSettings(payload: any) {
   console.log(`site-settings: 1 global`);
 }
 
-async function seedProjects(payload: any) {
+async function seedProjects(payload: Payload) {
   for (const [index, project] of projects.entries()) {
     const slug = slugify(project.title);
     const image = await importMedia(payload, project.image, project.title);
@@ -129,7 +141,7 @@ async function seedProjects(payload: any) {
   console.log(`projects: ${projects.length}`);
 }
 
-async function seedResume(payload: any) {
+async function seedResume(payload: Payload) {
   for (const [index, entry] of resume.entries()) {
     await upsert(
       payload,
@@ -149,7 +161,7 @@ async function seedResume(payload: any) {
   console.log(`resume: ${resume.length}`);
 }
 
-async function seedCertifications(payload: any) {
+async function seedCertifications(payload: Payload) {
   for (const [index, cert] of certifications.entries()) {
     const image = await importMedia(payload, cert.image, cert.name);
 
@@ -171,7 +183,7 @@ async function seedCertifications(payload: any) {
   console.log(`certifications: ${certifications.length}`);
 }
 
-async function seedReferences(payload: any) {
+async function seedReferences(payload: Payload) {
   for (const [index, reference] of references.entries()) {
     const image = await importMedia(payload, reference.image, reference.name);
 
@@ -194,7 +206,7 @@ async function seedReferences(payload: any) {
   console.log(`references: ${references.length}`);
 }
 
-async function seedAbout(payload: any) {
+async function seedAbout(payload: Payload) {
   const image = await importMedia(payload, "/image/nasif-hero.jpeg", site.name);
 
   await payload.updateGlobal({

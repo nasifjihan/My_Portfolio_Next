@@ -22,6 +22,7 @@ jQuery, no FontAwesome Kit, no third-party carousel, no client-side rendering fo
 | Animation | CSS keyframes + scroll-driven animations (`animation-timeline: view()`) |
 | Dialogs | Radix UI Dialog (mobile nav drawer, project modal) |
 | Forms | Zod 4 validation + Formspree POST |
+| CMS | Payload 3 — SQLite locally, Neon Postgres + Vercel Blob in production |
 | Package manager | npm |
 
 Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `slick-carousel`,
@@ -94,6 +95,7 @@ Requires **Node.js >= 20.9.0**.
 
 ```bash
 npm install
+npm run seed   # first time only: creates payload.db and fills it with src/content/*
 npm run dev
 ```
 
@@ -104,7 +106,9 @@ Open <http://localhost:3000>.
 | Script                 | Purpose                                            |
 | ---------------------- | -------------------------------------------------- |
 | `npm run dev`          | Start the dev server (Turbopack)                   |
-| `npm run build`        | Production build, fully prerendered                |
+| `npm run build`        | Production build; the database must exist first    |
+| `npm run vercel-build` | What Vercel runs: migrations, admin account, build |
+| `npm run seed`         | Copy `src/content/*` into the CMS (see below)      |
 | `npm run start`        | Serve the production build                         |
 | `npm run lint`         | ESLint (flat config, `eslint-config-next`)         |
 | `npm run format`       | Prettier + Tailwind class sorting                  |
@@ -114,17 +118,48 @@ Open <http://localhost:3000>.
 
 ## Configuration
 
-**`src/content/site.ts` is the single source of truth** — name, role, taglines, URL, email, phone,
-resume path, employer details, the Formspree endpoint, navigation links, and social profiles. The
-layout metadata, JSON-LD, header, hero, and contact section all read from it.
+Site details, the About page, projects, resume, certifications and references are edited in the admin
+panel (`/admin`, or `admin.nasifjihan.com` in production). Skills, services, the hero intro and the
+navigation still live in `src/content/*.ts`.
 
-To make the contact form live, point `site.formEndpoint` at your own Formspree form ID:
+`npm run seed` overwrites the matching CMS entries with `src/content/*`, so do not run it against
+production once you have edited content there.
 
-```ts
-formEndpoint: "https://formspree.io/f/<your-form-id>",
+### Environment variables
+
+None are needed for `npm run dev`. Production needs all of them:
+
+| Variable                | Purpose                                                              |
+| ----------------------- | -------------------------------------------------------------------- |
+| `PAYLOAD_SECRET`        | Long random value that signs admin logins; the build fails without it |
+| `DATABASE_URI`          | Neon connection string (`postgresql://…`)                            |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob, where uploads are stored                                |
+| `ADMIN_EMAIL`           | Email of the one admin account                                       |
+| `ADMIN_PASSWORD`        | Password of the one admin account                                    |
+
+### Admin account
+
+There is one account and no way to create, edit or delete users in the admin panel. To change the email
+or password, change `ADMIN_EMAIL` / `ADMIN_PASSWORD` in Vercel and redeploy. Every deploy also signs the
+admin out.
+
+### Deploying
+
+Vercel runs `vercel-build`, which applies new migrations from `src/migrations` and syncs the admin
+account (`src/deploy-db.ts`) before building. Preview deployments do this too, so give them their own
+`DATABASE_URI`.
+
+If the build stops with a message about a `dev` row in `payload_migrations`, the tables were once
+created by a local run instead of a migration. Look at the rows in Neon's SQL editor:
+
+```sql
+SELECT name, batch FROM payload_migrations;
 ```
 
-No environment variables are required; the project builds and runs with zero configuration.
+- The migrations are listed next to `dev`: remove the marker with
+  `DELETE FROM payload_migrations WHERE batch = -1;`
+- Only `dev` is listed: the first migration's tables already exist, so record it as applied with
+  `UPDATE payload_migrations SET name = '20261207_172126_initial', batch = 1 WHERE batch = -1;`
 
 Design tokens (palette, shadows, fonts, animation names) are declared once in the Tailwind v4
 `@theme` block at the top of `src/app/globals.css` and referenced as CSS variables everywhere else,

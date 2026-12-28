@@ -3,6 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaBars, FaDownload, FaXmark } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
@@ -13,6 +14,7 @@ import type { SiteView } from "@/lib/payload";
 import { resolveSocialIcon } from "@/lib/social-icons";
 
 export default function Header({ site }: { site: SiteView }) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>(sectionIds[0]);
@@ -46,7 +48,8 @@ export default function Header({ site }: { site: SiteView }) {
 
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+    // The header outlives page changes, so look the sections up again on each page.
+  }, [pathname]);
 
   return (
     <>
@@ -57,9 +60,9 @@ export default function Header({ site }: { site: SiteView }) {
         )}
       >
         <Container className="flex h-full items-center justify-between">
-          <a
+          <Link
             className="block w-12 shrink-0 cursor-pointer"
-            href="#home"
+            href="/#home"
             aria-label={`${site.name} — home`}
           >
             <Image
@@ -70,23 +73,26 @@ export default function Header({ site }: { site: SiteView }) {
               priority
               className="h-auto w-full rounded-full"
             />
-          </a>
+          </Link>
 
           <div className="flex items-center">
             <nav aria-label="Primary">
-              <ul className="hidden items-center uppercase min-[980px]:flex">
-                {navLinks.map((link) => (
-                  <li key={link.href} className="ml-7.5">
-                    <a
-                      href={link.href}
-                      data-active={activeId === link.href.slice(1)}
-                      aria-current={activeId === link.href.slice(1) ? "true" : undefined}
-                      className="duration-350ms text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand data-[active=true]:text-brand"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+              <ul className="hidden items-center uppercase xl:flex">
+                {navLinks.map((link) => {
+                  const isActive = pathname === "/" && link.href === `/#${activeId}`;
+                  return (
+                    <li key={link.href} className="ml-7.5">
+                      <Link
+                        href={link.href}
+                        data-active={isActive}
+                        aria-current={isActive ? "true" : undefined}
+                        className="duration-350ms text-[13px] font-medium tracking-[1px] transition-colors hover:text-brand data-[active=true]:text-brand"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
                 <li className="ml-7.5">
                   <Link
                     href="/about"
@@ -111,7 +117,7 @@ export default function Header({ site }: { site: SiteView }) {
 
             <Dialog.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <Dialog.Trigger
-                className="block cursor-pointer text-2xl leading-none text-brand min-[980px]:hidden"
+                className="block cursor-pointer text-2xl leading-none text-brand xl:hidden"
                 aria-label="Open menu"
               >
                 <FaBars aria-hidden />
@@ -138,9 +144,9 @@ export default function Header({ site }: { site: SiteView }) {
                     <ul className="uppercase">
                       {navLinks.map((link) => (
                         <li key={link.href} className="w-full px-5 leading-15">
-                          <a href={link.href} onClick={() => setIsMenuOpen(false)}>
+                          <Link href={link.href} onClick={() => setIsMenuOpen(false)}>
                             {link.label}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                       <li className="w-full px-5 leading-15">

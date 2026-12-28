@@ -132,6 +132,7 @@ export async function getSiteSettings(): Promise<SiteView> {
 
   const payload = await getPayload({ config });
   const doc: SiteSetting = await payload.findGlobal({ slug: "site-settings", depth: 1 });
+  const resume = mediaUrl(doc.resume);
 
   return {
     name: doc.name,
@@ -146,7 +147,8 @@ export async function getSiteSettings(): Promise<SiteView> {
     employer: text(doc.employer),
     jobTitle: text(doc.jobTitle),
     formEndpoint: text(doc.formEndpoint),
-    resumeUrl: mediaUrl(doc.resume),
+    // Browsers ignore a link's `download` attribute across origins; this makes Blob send an attachment.
+    resumeUrl: resume && `${resume}?download=1`,
     socials: (doc.socials ?? []).map((social) => ({ label: social.label, href: social.href })),
   };
 }
