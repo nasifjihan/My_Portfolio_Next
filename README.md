@@ -118,9 +118,10 @@ Open <http://localhost:3000>.
 
 ## Configuration
 
-Site details, the About page, projects, resume, certifications and references are edited in the admin
-panel (`/admin`, or `admin.nasifjihan.com` in production). Skills, services, the hero intro and the
-navigation still live in `src/content/*.ts`.
+Site details, the hero text, skills, the About page, projects, resume, certifications and references are
+edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). Services and the
+navigation still live in `src/content/*.ts`. A skill gets its icon from its name; add new icons in
+`src/lib/skill-icons.ts`.
 
 `npm run seed` overwrites the matching CMS entries with `src/content/*`, so do not run it against
 production once you have edited content there.

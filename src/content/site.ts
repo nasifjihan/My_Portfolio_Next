@@ -36,10 +36,7 @@ export const site = {
 } as const;
 
 export const heroCopy = {
-  eyebrow: "WELCOME TO MY WORLD",
   greeting: "Hi, I'm",
-  intro:
-    "I specialize in developing dynamic and responsive web applications using the MERN stack — MongoDB, Express.js, React, and Node.js. Whether it's creating a sleek frontend with React or building a robust backend with Node.js and Express, I bring a comprehensive skill set to every project. My goal is to deliver high-quality, user-centric solutions that enhance digital experiences.",
   resumeLabel: "MY RESUME",
   socialLabel: "FIND WITH ME",
   findMe: "MY RESUME",

@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import { useState } from "react";
-import { FaArrowRight, FaChevronRight, FaHeart, FaXmark } from "react-icons/fa6";
+import { FaArrowRight, FaChevronRight, FaGithub, FaHeart, FaXmark } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import Grid from "@/components/ui/Grid";
 import { NeoButton, NeoLink } from "@/components/ui/NeoButton";
@@ -81,77 +81,89 @@ export default function Portfolio({ projects }: { projects: ProjectView[] }) {
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-9999 overflow-y-auto bg-surface/90" />
-          {openProject && (
-            <Dialog.Content
-              aria-describedby={undefined}
-              className="relative z-10000 mx-auto my-[6vh] w-[min(85%,1100px)] rounded-[10px] bg-[#f0f3f5] p-10 leading-[1.4] shadow-neu max-[900px]:p-6"
-            >
-              <Dialog.Close asChild>
-                <NeoButton
-                  shape="circle"
-                  className="absolute top-3.5 right-3.5 text-brand hover:translate-y-0"
-                  aria-label="Close project"
-                >
-                  <FaXmark aria-hidden />
-                </NeoButton>
-              </Dialog.Close>
+          {/* The content sits inside the overlay, which is what scrolls when it is tall. */}
+          <Dialog.Overlay className="fixed inset-0 z-9999 overflow-y-auto bg-surface/90">
+            {openProject && (
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="relative z-10000 mx-auto my-[6vh] w-[min(85%,1100px)] rounded-[10px] bg-[#f0f3f5] p-10 leading-[1.4] shadow-neu max-[900px]:p-6"
+              >
+                <Dialog.Close asChild>
+                  <NeoButton
+                    shape="circle"
+                    className="absolute top-3.5 right-3.5 text-brand hover:translate-y-0"
+                    aria-label="Close project"
+                  >
+                    <FaXmark aria-hidden />
+                  </NeoButton>
+                </Dialog.Close>
 
-              <div className="flex flex-wrap gap-8">
-                <div className="shrink-0 basis-full min-[900px]:basis-[42%]">
-                  <Image
-                    src={openProject.image}
-                    alt={openProject.title}
-                    width={826}
-                    height={540}
-                    sizes="(max-width: 900px) 100vw, 40vw"
-                    className="h-auto w-full rounded-[10px]"
-                  />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div>
-                    <Dialog.Title asChild>
-                      <h1 className="mb-2.5 text-3xl text-brand">{openProject.title}</h1>
-                    </Dialog.Title>
-                    <p className="text-[15px] text-[#555]">{openProject.description}</p>
-
-                    <h4 className="my-[15px_0_10px] text-2xl text-[#333]">Technologies Used:</h4>
-                    <ul className="flex list-none flex-wrap p-0">
-                      {openProject.technologies.map((tech) => (
-                        <li key={tech} className="text-brand">
-                          {tech} <span className="mx-2 text-[#555]">|</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <h4 className="my-[15px_0_10px] text-2xl text-[#333]">Key Features:</h4>
-                    <ul>
-                      {openProject.features.map((feature) => (
-                        <li key={feature} className="mb-1.25 text-[15px] text-[#555]">
-                          - {feature}
-                        </li>
-                      ))}
-                    </ul>
+                <div className="flex flex-wrap gap-8">
+                  <div className="shrink-0 basis-full min-[900px]:basis-[42%]">
+                    <Image
+                      src={openProject.image}
+                      alt={openProject.title}
+                      width={826}
+                      height={540}
+                      sizes="(max-width: 900px) 100vw, 40vw"
+                      className="h-auto w-full rounded-[10px]"
+                    />
                   </div>
 
-                  <div className="mt-5.5 flex flex-wrap gap-3.5">
-                    <NeoLink
-                      href={openProject.view}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold"
-                    >
-                      VIEW PROJECT <FaChevronRight aria-hidden />
-                    </NeoLink>
-                    <NeoLink href={`/projects/${openProject.slug}`} className="font-semibold">
-                      READ CASE STUDY <FaChevronRight aria-hidden />
-                    </NeoLink>
+                  <div className="min-w-0 flex-1">
+                    <div>
+                      <Dialog.Title asChild>
+                        <h1 className="mb-2.5 text-3xl text-brand">{openProject.title}</h1>
+                      </Dialog.Title>
+                      <p className="text-[15px] text-[#555]">{openProject.description}</p>
+
+                      <h4 className="my-[15px_0_10px] text-2xl text-[#333]">Technologies Used:</h4>
+                      <ul className="flex list-none flex-wrap p-0">
+                        {openProject.technologies.map((tech) => (
+                          <li key={tech} className="text-brand">
+                            {tech} <span className="mx-2 text-[#555]">|</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <h4 className="my-[15px_0_10px] text-2xl text-[#333]">Key Features:</h4>
+                      <ul>
+                        {openProject.features.map((feature) => (
+                          <li key={feature} className="mb-1.25 text-[15px] text-[#555]">
+                            - {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-5.5 flex flex-wrap gap-3.5">
+                      <NeoLink
+                        href={openProject.view}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold"
+                      >
+                        VIEW PROJECT <FaChevronRight aria-hidden />
+                      </NeoLink>
+                      {openProject.github && (
+                        <NeoLink
+                          href={openProject.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold"
+                        >
+                          SOURCE CODE <FaGithub aria-hidden />
+                        </NeoLink>
+                      )}
+                      <NeoLink href={`/projects/${openProject.slug}`} className="font-semibold">
+                        READ CASE STUDY <FaChevronRight aria-hidden />
+                      </NeoLink>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Dialog.Content>
-          )}
+              </Dialog.Content>
+            )}
+          </Dialog.Overlay>
         </Dialog.Portal>
       </Dialog.Root>
     </Section>

@@ -2,8 +2,7 @@ import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { resumeHeadings } from "@/content/resume";
-import { getResume, type ResumeView } from "@/lib/payload";
+import { getResume, getSiteSettings, type ResumeView } from "@/lib/payload";
 
 function ResumeCard({ entry }: { entry: ResumeView }) {
   return (
@@ -28,23 +27,27 @@ function ResumeCard({ entry }: { entry: ResumeView }) {
 }
 
 export default async function Resume() {
-  const resume = await getResume();
+  const [resume, site] = await Promise.all([getResume(), getSiteSettings()]);
+  const columns = [
+    { category: "education", title: "Education Quality", range: site.educationRange },
+    { category: "experience", title: "Job Experience", range: site.experienceRange },
+  ] as const;
 
   return (
     <Section id="resume">
       <Container>
-        <SectionHeading eyebrow="4+ YEARS OF EXPERIENCE" title="My Resume" centered />
+        <SectionHeading
+          eyebrow={`${site.yearsOfExperience} years of experience`}
+          title="My Resume"
+          centered
+        />
 
         <div className="flex flex-col gap-8 min-[900px]:flex-row min-[900px]:gap-[5%] xl:gap-[6%]">
-          {(["education", "experience"] as const).map((category) => (
+          {columns.map(({ category, title, range }) => (
             <div key={category} className="timeline-rail relative flex-1">
               <div className="my-12 min-[900px]:pl-14">
-                <h4 className="text-base font-normal tracking-[2px] text-brand">
-                  {resumeHeadings[category].range}
-                </h4>
-                <h1 className="text-[clamp(1.5rem,3vw,40px)] leading-[1.15] text-ink">
-                  {resumeHeadings[category].title}
-                </h1>
+                <h4 className="text-base font-normal tracking-[2px] text-brand">{range}</h4>
+                <h1 className="text-[clamp(1.5rem,3vw,40px)] leading-[1.15] text-ink">{title}</h1>
               </div>
 
               <div className="mx-auto max-w-[85%] max-[900px]:max-w-full min-[900px]:max-w-none min-[900px]:pr-2 min-[900px]:pl-14">

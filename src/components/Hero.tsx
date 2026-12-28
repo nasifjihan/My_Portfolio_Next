@@ -82,7 +82,7 @@ export default function Hero({ site }: { site: SiteView }) {
     <Section id="home" className="mt-0">
       <Container className="grid items-center gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(320px,430px)] min-[900px]:gap-x-[4%] min-[900px]:pt-10">
         <div>
-          <h3 className="text-base font-light tracking-[2px] uppercase">{heroCopy.eyebrow}</h3>
+          <h3 className="text-base font-light tracking-[2px] uppercase">{site.heroEyebrow}</h3>
 
           <h1 className="text-[clamp(2rem,4.4vw,4.25rem)] leading-[1.08] font-bold">
             {heroCopy.greeting} <span className="text-brand">{site.name}</span>{" "}
@@ -95,16 +95,16 @@ export default function Hero({ site }: { site: SiteView }) {
           </h1>
 
           <h2 className="mt-2 min-h-[1.35em] text-[clamp(1.5rem,3.7vw,3rem)] leading-[1.15] font-bold text-brand">
-            a
+            a{" "}
             <span className="text-black" aria-hidden>
               {tagline}
               {!prefersReducedMotion && <span className="animate-caret">|</span>}
             </span>
-            <span className="sr-only">MERN Developer and Frontend Developer</span>
+            <span className="sr-only">{words.join(" ")}</span>
           </h2>
 
           <p className="mt-6 max-w-[34rem] text-[17px] leading-[1.75] text-ink-muted">
-            {heroCopy.intro}
+            {site.heroIntro}
           </p>
 
           <div className="mt-3 flex flex-wrap items-start gap-x-10 gap-y-6">

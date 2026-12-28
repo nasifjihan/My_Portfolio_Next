@@ -59,8 +59,3 @@ export const resume: ResumeEntry[] = [
     rate: "In-house products",
   },
 ];
-
-export const resumeHeadings = {
-  education: { range: "2013-2023", title: "Education Quality" },
-  experience: { range: "2024-Present", title: "Job Experience" },
-} as const;

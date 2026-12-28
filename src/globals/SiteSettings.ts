@@ -42,6 +42,40 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: "heroEyebrow",
+      type: "text",
+      label: "Hero small heading",
+      defaultValue: "WELCOME TO MY WORLD",
+    },
+    {
+      name: "heroIntro",
+      type: "textarea",
+      label: "Hero intro",
+      defaultValue:
+        "I specialize in developing dynamic and responsive web applications using the MERN stack — MongoDB, Express.js, React, and Node.js. Whether it's creating a sleek frontend with React or building a robust backend with Node.js and Express, I bring a comprehensive skill set to every project. My goal is to deliver high-quality, user-centric solutions that enhance digital experiences.",
+    },
+    {
+      name: "yearsOfExperience",
+      type: "text",
+      required: true,
+      defaultValue: "4+",
+      admin: {
+        description: "Shown above “My Resume”. The About page has its own number under Stats.",
+      },
+    },
+    {
+      name: "educationRange",
+      type: "text",
+      label: "Education years",
+      defaultValue: "2013-2023",
+    },
+    {
+      name: "experienceRange",
+      type: "text",
+      label: "Job experience years",
+      defaultValue: "2024-Present",
+    },
+    {
       name: "url",
       type: "text",
       label: "Site URL",

@@ -5,6 +5,7 @@
 export const CONTENT_TAGS = {
   projects: "projects",
   resume: "resume",
+  skills: "skills",
   certifications: "certifications",
   references: "references",
   media: "media",

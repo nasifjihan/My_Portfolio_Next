@@ -15,6 +15,7 @@ import { Resume } from "./src/collections/Resume.ts";
 import { Users } from "./src/collections/Users.ts";
 import { About } from "./src/globals/About.ts";
 import { SiteSettings } from "./src/globals/SiteSettings.ts";
+import { Skills } from "./src/globals/Skills.ts";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -56,7 +57,7 @@ export default buildConfig({
   },
   // The order here is the order in the admin sidebar.
   collections: [Projects, Resume, Certifications, References, Media, Users],
-  globals: [SiteSettings, About],
+  globals: [Skills, SiteSettings, About],
   upload: {
     limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024 },
     responseOnLimit: `This file is too big. The limit is ${MAX_UPLOAD_MB} MB.`,

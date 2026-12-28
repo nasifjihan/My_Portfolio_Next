@@ -33,6 +33,7 @@ export type ProjectView = {
   technologies: string[];
   features: string[];
   view: string;
+  github: string;
   totalLike: string;
 };
 
@@ -43,6 +44,11 @@ export type ResumeView = {
   title: string;
   desc: string;
   rate: string;
+};
+
+export type SkillGroupView = {
+  title: string;
+  skills: string[];
 };
 
 export type CertificationView = {
@@ -74,6 +80,11 @@ export type SiteView = {
   role: string;
   tagline: string;
   heroTaglines: string[];
+  heroEyebrow: string;
+  heroIntro: string;
+  yearsOfExperience: string;
+  educationRange: string;
+  experienceRange: string;
   url: string;
   email: string;
   phone: string;
@@ -119,6 +130,7 @@ function mapProject(doc: ProjectDoc): ProjectView {
     technologies: (doc.technologies ?? []).map((item) => item.name),
     features: (doc.features ?? []).map((item) => item.name),
     view: text(doc.view),
+    github: text(doc.github),
     totalLike: text(doc.totalLike),
   };
 }
@@ -139,6 +151,11 @@ export async function getSiteSettings(): Promise<SiteView> {
     role: text(doc.role),
     tagline: text(doc.tagline),
     heroTaglines: (doc.heroTaglines ?? []).map((item) => item.text),
+    heroEyebrow: text(doc.heroEyebrow),
+    heroIntro: text(doc.heroIntro),
+    yearsOfExperience: doc.yearsOfExperience,
+    educationRange: text(doc.educationRange),
+    experienceRange: text(doc.experienceRange),
     url: text(doc.url),
     email: text(doc.email),
     phone: text(doc.phone),
@@ -229,6 +246,17 @@ export async function getResume(): Promise<ResumeView[]> {
     desc: text(doc.desc),
     rate: text(doc.rate),
   }));
+}
+
+export async function getSkills(): Promise<SkillGroupView[]> {
+  "use cache";
+  cacheTag(CONTENT_TAGS.skills);
+  cacheLife("max");
+
+  const payload = await getPayload({ config });
+  const { groups } = await payload.findGlobal({ slug: "skills", depth: 0 });
+
+  return (groups ?? []).map((group) => ({ title: group.title, skills: group.skills }));
 }
 
 export async function getCertifications(): Promise<CertificationView[]> {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaArrowLeft, FaChevronRight, FaHeart } from "react-icons/fa6";
+import { FaArrowLeft, FaChevronRight, FaGithub, FaHeart } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
 import { NeoLink } from "@/components/ui/NeoButton";
@@ -131,6 +131,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   className="mt-6 w-full font-semibold text-brand"
                 >
                   VISIT LIVE SITE <FaChevronRight aria-hidden />
+                </NeoLink>
+              )}
+
+              {project.github && (
+                <NeoLink
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 w-full font-semibold text-brand"
+                >
+                  SOURCE CODE <FaGithub aria-hidden />
                 </NeoLink>
               )}
             </NeoCard>

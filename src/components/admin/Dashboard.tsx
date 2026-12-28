@@ -14,7 +14,7 @@ const WEBSITE = [
     icon: "site-settings",
     href: "/admin/globals/site-settings",
     label: "Site settings",
-    hint: "Name, contact details, resume PDF and social links",
+    hint: "Name, hero text, contact details, resume PDF and social links",
   },
   {
     icon: "about",
@@ -28,8 +28,9 @@ const WEBSITE = [
 const STORAGE_LIMIT_MB = 1024;
 
 export default async function Dashboard({ payload }: { payload: Payload }) {
-  const [site, counts, { docs: files }] = await Promise.all([
+  const [site, skills, counts, { docs: files }] = await Promise.all([
     payload.findGlobal({ slug: "site-settings", depth: 0 }),
+    payload.findGlobal({ slug: "skills", depth: 0 }),
     Promise.all(CONTENT.map(({ slug }) => payload.count({ collection: slug }))),
     payload.find({
       collection: "media",
@@ -69,6 +70,16 @@ export default async function Dashboard({ payload }: { payload: Payload }) {
             </Link>
           </li>
         ))}
+        <li className="dash__card">
+          <span className="admin-ico admin-ico--skills" aria-hidden />
+          <span className="dash__count">
+            {(skills.groups ?? []).reduce((sum, group) => sum + group.skills.length, 0)}
+          </span>
+          <Link className="dash__link" href="/admin/globals/skills">
+            Skills
+          </Link>
+          <p>What you work with, in groups</p>
+        </li>
       </ul>
 
       <h2>Website</h2>

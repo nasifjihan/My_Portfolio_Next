@@ -85,6 +85,16 @@ export const Projects: CollectionConfig = {
       label: "Live URL",
     },
     {
+      name: "github",
+      type: "text",
+      label: "GitHub URL",
+      admin: {
+        description: "Leave empty to hide the link, for example for a private repository.",
+      },
+      validate: (value: string | null | undefined) =>
+        !value || /^https?:\/\//.test(value) || "Start the link with https://",
+    },
+    {
       name: "totalLike",
       type: "text",
       label: "Total Likes",
