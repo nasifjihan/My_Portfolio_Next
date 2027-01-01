@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Certification from "@/components/Certification";
-import Reference from "@/components/Reference";
 import Resume from "@/components/Resume";
 import Container from "@/components/ui/Container";
 import NeoCard from "@/components/ui/NeoCard";
@@ -92,7 +91,6 @@ export default async function AboutPage() {
 
       <Resume />
       <Certification />
-      <Reference />
     </main>
   );
 }

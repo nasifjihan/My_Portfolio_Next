@@ -9,7 +9,7 @@ import { getResume, getSiteSettings } from "@/lib/payload";
 /** The latest jobs, for the home page. The full resume is on the About page. */
 export default async function Experience() {
   const [resume, site] = await Promise.all([getResume(), getSiteSettings()]);
-  const jobs = resume.filter((entry) => entry.category === "experience").slice(0, 2);
+  const jobs = resume.filter((entry) => entry.category === "experience").slice(0, 4);
 
   return (
     <Section id="experience">

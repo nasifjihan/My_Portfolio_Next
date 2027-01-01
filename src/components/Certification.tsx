@@ -1,13 +1,23 @@
 import Image from "next/image";
+import { FaChevronRight } from "react-icons/fa6";
 import Container from "@/components/ui/Container";
 import { neoSurface } from "@/components/ui/NeoCard";
+import { NeoLink } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 import { getCertifications } from "@/lib/payload";
 
-export default async function Certification() {
-  const certifications = await getCertifications();
+type CertificationProps = {
+  /** Show only the first N entries — used by the home page teaser. */
+  limit?: number;
+  /** Show the link back to the full list on the About page. */
+  showAll?: boolean;
+};
+
+export default async function Certification({ limit, showAll = false }: CertificationProps = {}) {
+  const all = await getCertifications();
+  const certifications = limit === undefined ? all : all.slice(0, limit);
 
   return (
     <Section id="certification">
@@ -48,6 +58,14 @@ export default async function Certification() {
             </li>
           ))}
         </ul>
+
+        {showAll && (
+          <div className="mt-10 text-center">
+            <NeoLink href="/about#certification" className="font-semibold text-brand">
+              ALL CERTIFICATIONS <FaChevronRight aria-hidden />
+            </NeoLink>
+          </div>
+        )}
       </Container>
     </Section>
   );
