@@ -4,6 +4,9 @@ import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
 export const Resume: CollectionConfig = {
   slug: "resume",
+  // Rows are dragged into order. Bulk edit is off: it writes one value into every selected row.
+  orderable: true,
+  disableBulkEdit: true,
   labels: { singular: "Resume entry", plural: "Resume" },
   access: {
     read: () => true,
@@ -15,7 +18,9 @@ export const Resume: CollectionConfig = {
   admin: {
     group: "Content",
     useAsTitle: "title",
-    defaultColumns: ["title", "category", "year", "order"],
+    description: "Drag a row to change the order. The first 4 jobs are on the home page.",
+    defaultColumns: ["title", "category", "year"],
+    pagination: { defaultLimit: 100 },
   },
   fields: [
     {
@@ -44,14 +49,6 @@ export const Resume: CollectionConfig = {
     {
       name: "rate",
       type: "text",
-    },
-    {
-      name: "order",
-      type: "number",
-      admin: {
-        description: "Lower numbers come first. The first 2 jobs are on the home page.",
-        position: "sidebar",
-      },
     },
   ],
 };

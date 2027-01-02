@@ -181,6 +181,10 @@ function normalize(name: string): string {
     .replace(/(.)js$/, "$1");
 }
 
-export function resolveSkillIcon(name: string): IconType {
-  return SKILL_ICONS[normalize(name)] ?? FaCode;
+/** For the picker in the admin. Some icons are listed under more than one key. */
+export const SKILL_ICON_KEYS = Object.keys(SKILL_ICONS);
+
+/** The icon picked in the admin, otherwise the one known for the skill's name. */
+export function resolveSkillIcon(name: string, picked?: string | null): IconType {
+  return SKILL_ICONS[picked ?? ""] ?? SKILL_ICONS[normalize(name)] ?? FaCode;
 }

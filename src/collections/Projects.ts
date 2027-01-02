@@ -4,6 +4,9 @@ import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
+  // Rows are dragged into order. Bulk edit is off: it writes one value into every selected row.
+  orderable: true,
+  disableBulkEdit: true,
   access: {
     read: () => true,
   },
@@ -14,7 +17,9 @@ export const Projects: CollectionConfig = {
   admin: {
     group: "Content",
     useAsTitle: "title",
-    defaultColumns: ["title", "category", "order"],
+    description: "Drag a row to change the order. The first 3 are on the home page.",
+    defaultColumns: ["title", "category"],
+    pagination: { defaultLimit: 100 },
   },
   fields: [
     {
@@ -27,9 +32,6 @@ export const Projects: CollectionConfig = {
       type: "text",
       required: true,
       unique: true,
-      admin: {
-        position: "sidebar",
-      },
     },
     {
       name: "category",
@@ -93,14 +95,6 @@ export const Projects: CollectionConfig = {
       },
       validate: (value: string | null | undefined) =>
         !value || /^https?:\/\//.test(value) || "Start the link with https://",
-    },
-    {
-      name: "order",
-      type: "number",
-      admin: {
-        description: "Lower numbers come first. The first 3 are on the home page.",
-        position: "sidebar",
-      },
     },
   ],
 };

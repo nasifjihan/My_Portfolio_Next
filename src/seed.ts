@@ -22,19 +22,25 @@ import { projects } from "./content/portfolio";
 import { references } from "./content/references";
 import { resume } from "./content/resume";
 import { site, socials } from "./content/site";
+import { slugify } from "./lib/slugify";
 
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
+/** Media folders, keyed by the collection or global whose files they hold. */
+const FOLDERS = {
+  projects: "Projects",
+  certifications: "Certifications",
+  references: "References",
+  about: "About",
+  "site-settings": "Resume",
+  skills: "Skills",
+};
+type Section = keyof typeof FOLDERS;
+
+const folderIds = {} as Record<Section, number>;
+
 /** Cache of basename -> media id so shared images are uploaded only once. */
 const mediaCache = new Map<string, number>();
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 function resolvePublicFile(publicPath: string): string {
   const filePath = path.join(PUBLIC_DIR, publicPath.replace(/^\/+/, ""));
@@ -45,7 +51,7 @@ function resolvePublicFile(publicPath: string): string {
 }
 
 /** Upload a file from `public/` into the media collection (skips duplicates). */
-async function importMedia(payload: Payload, publicPath: string, alt: string) {
+async function importMedia(payload: Payload, publicPath: string, alt: string, section: Section) {
   const filename = path.basename(publicPath);
   const cached = mediaCache.get(filename);
   if (cached !== undefined) return cached;
@@ -63,7 +69,7 @@ async function importMedia(payload: Payload, publicPath: string, alt: string) {
 
   const doc = await payload.create({
     collection: "media",
-    data: { alt },
+    data: { alt, folder: folderIds[section] },
     filePath: resolvePublicFile(publicPath),
   });
 
@@ -87,8 +93,22 @@ async function upsert<T extends CollectionSlug>(
   return payload.create({ collection, data });
 }
 
+async function seedFolders(payload: Payload) {
+  for (const [section, name] of Object.entries(FOLDERS) as [Section, string][]) {
+    const where = { section: { equals: section } };
+    folderIds[section] = (await upsert(payload, "media-folders", where, { name, section })).id;
+  }
+
+  console.log(`media folders: ${Object.keys(FOLDERS).length}`);
+}
+
 async function seedSiteSettings(payload: Payload) {
-  const resumeId = await importMedia(payload, "/image/Nasif Resume New.pdf", "Nasif Jihan — Resume / CV");
+  const resumeId = await importMedia(
+    payload,
+    "/image/Nasif Resume New.pdf",
+    "Nasif Jihan — Resume / CV",
+    "site-settings",
+  );
 
   await payload.updateGlobal({
     slug: "site-settings",
@@ -113,9 +133,9 @@ async function seedSiteSettings(payload: Payload) {
 }
 
 async function seedProjects(payload: Payload) {
-  for (const [index, project] of projects.entries()) {
+  for (const project of projects) {
     const slug = slugify(project.title);
-    const image = await importMedia(payload, project.image, project.title);
+    const image = await importMedia(payload, project.image, project.title, "projects");
 
     await upsert(
       payload,
@@ -131,7 +151,6 @@ async function seedProjects(payload: Payload) {
         technologies: project.technologies.map((name) => ({ name })),
         features: project.features.map((name) => ({ name })),
         view: project.view,
-        order: index + 1,
       },
     );
   }
@@ -140,7 +159,7 @@ async function seedProjects(payload: Payload) {
 }
 
 async function seedResume(payload: Payload) {
-  for (const [index, entry] of resume.entries()) {
+  for (const entry of resume) {
     await upsert(
       payload,
       "resume",
@@ -151,7 +170,6 @@ async function seedResume(payload: Payload) {
         title: entry.title,
         desc: entry.desc,
         rate: entry.rate,
-        order: index + 1,
       },
     );
   }
@@ -160,8 +178,8 @@ async function seedResume(payload: Payload) {
 }
 
 async function seedCertifications(payload: Payload) {
-  for (const [index, cert] of certifications.entries()) {
-    const image = await importMedia(payload, cert.image, cert.name);
+  for (const cert of certifications) {
+    const image = await importMedia(payload, cert.image, cert.name, "certifications");
 
     await upsert(
       payload,
@@ -173,7 +191,6 @@ async function seedCertifications(payload: Payload) {
         date: cert.date,
         link: cert.link,
         image,
-        order: index + 1,
       },
     );
   }
@@ -182,8 +199,8 @@ async function seedCertifications(payload: Payload) {
 }
 
 async function seedReferences(payload: Payload) {
-  for (const [index, reference] of references.entries()) {
-    const image = await importMedia(payload, reference.image, reference.name);
+  for (const reference of references) {
+    const image = await importMedia(payload, reference.image, reference.name, "references");
 
     await upsert(
       payload,
@@ -196,7 +213,6 @@ async function seedReferences(payload: Payload) {
         address: reference.address,
         desc: reference.desc,
         image,
-        order: index + 1,
       },
     );
   }
@@ -205,7 +221,7 @@ async function seedReferences(payload: Payload) {
 }
 
 async function seedAbout(payload: Payload) {
-  const image = await importMedia(payload, "/image/nasif-hero.jpeg", site.name);
+  const image = await importMedia(payload, "/image/nasif-hero.jpeg", site.name, "about");
 
   await payload.updateGlobal({
     slug: "about",
@@ -254,6 +270,7 @@ async function seed() {
   const payload = await getPayload({ config });
 
   console.log("Seeding content...\n");
+  await seedFolders(payload);
   await seedSiteSettings(payload);
   await seedAbout(payload);
   await seedProjects(payload);

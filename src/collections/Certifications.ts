@@ -4,6 +4,9 @@ import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
 export const Certifications: CollectionConfig = {
   slug: "certifications",
+  // Rows are dragged into order. Bulk edit is off: it writes one value into every selected row.
+  orderable: true,
+  disableBulkEdit: true,
   access: {
     read: () => true,
   },
@@ -14,7 +17,9 @@ export const Certifications: CollectionConfig = {
   admin: {
     group: "Content",
     useAsTitle: "name",
+    description: "Drag a row to change the order. The first 4 are on the home page.",
     defaultColumns: ["name", "company", "date"],
+    pagination: { defaultLimit: 100 },
   },
   fields: [
     {
@@ -38,13 +43,6 @@ export const Certifications: CollectionConfig = {
       name: "image",
       type: "upload",
       relationTo: "media",
-    },
-    {
-      name: "order",
-      type: "number",
-      admin: {
-        position: "sidebar",
-      },
     },
   ],
 };

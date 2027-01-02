@@ -47,7 +47,7 @@ export type ResumeView = {
 
 export type SkillGroupView = {
   title: string;
-  skills: string[];
+  skills: { name: string; icon: string; image: string }[];
 };
 
 export type CertificationView = {
@@ -200,7 +200,7 @@ export async function getProjects(): Promise<ProjectView[]> {
     collection: "projects",
     depth: 1,
     limit: 100,
-    sort: "order",
+    sort: "_order",
   });
 
   return docs.map(mapProject);
@@ -233,7 +233,7 @@ export async function getResume(): Promise<ResumeView[]> {
     collection: "resume",
     depth: 0,
     limit: 100,
-    sort: "order",
+    sort: "_order",
   });
 
   return docs.map((doc: ResumeDoc) => ({
@@ -252,9 +252,16 @@ export async function getSkills(): Promise<SkillGroupView[]> {
   cacheLife("max");
 
   const payload = await getPayload({ config });
-  const { groups } = await payload.findGlobal({ slug: "skills", depth: 0 });
+  const { groups } = await payload.findGlobal({ slug: "skills", depth: 1 });
 
-  return (groups ?? []).map((group) => ({ title: group.title, skills: group.skills }));
+  return (groups ?? []).map((group) => ({
+    title: group.title,
+    skills: group.skills.map((skill) => ({
+      name: skill.name,
+      icon: text(skill.icon),
+      image: mediaUrl(skill.image),
+    })),
+  }));
 }
 
 export async function getCertifications(): Promise<CertificationView[]> {
@@ -267,7 +274,7 @@ export async function getCertifications(): Promise<CertificationView[]> {
     collection: "certifications",
     depth: 1,
     limit: 200,
-    sort: "order",
+    sort: "_order",
   });
 
   return docs.map((doc: CertificationDoc) => ({
@@ -290,7 +297,7 @@ export async function getReferences(): Promise<ReferenceView[]> {
     collection: "references",
     depth: 1,
     limit: 100,
-    sort: "order",
+    sort: "_order",
   });
 
   return docs.map((doc: ReferenceDoc) => ({

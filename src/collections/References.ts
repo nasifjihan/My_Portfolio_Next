@@ -4,6 +4,9 @@ import { CONTENT_TAGS, revalidateContent } from "../lib/revalidate.ts";
 
 export const References: CollectionConfig = {
   slug: "references",
+  // Rows are dragged into order. Bulk edit is off: it writes one value into every selected row.
+  orderable: true,
+  disableBulkEdit: true,
   access: {
     read: () => true,
   },
@@ -14,7 +17,9 @@ export const References: CollectionConfig = {
   admin: {
     group: "Content",
     useAsTitle: "name",
+    description: "Drag a row to change the order.",
     defaultColumns: ["name", "designation", "company"],
+    pagination: { defaultLimit: 100 },
   },
   fields: [
     {
@@ -42,13 +47,6 @@ export const References: CollectionConfig = {
       name: "image",
       type: "upload",
       relationTo: "media",
-    },
-    {
-      name: "order",
-      type: "number",
-      admin: {
-        position: "sidebar",
-      },
     },
   ],
 };

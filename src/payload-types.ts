@@ -73,6 +73,7 @@ export interface Config {
     certifications: Certification;
     references: Reference;
     media: Media;
+    'media-folders': MediaFolder;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +88,7 @@ export interface Config {
     certifications: CertificationsSelect<false> | CertificationsSelect<true>;
     references: ReferencesSelect<false> | ReferencesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'media-folders': MediaFoldersSelect<false> | MediaFoldersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -156,11 +158,14 @@ export interface Message {
   createdAt: string;
 }
 /**
+ * Drag a row to change the order. The first 3 are on the home page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
   id: number;
+  _order?: string | null;
   title: string;
   slug: string;
   category: string;
@@ -184,10 +189,6 @@ export interface Project {
    * Leave empty to hide the link, for example for a private repository.
    */
   github?: string | null;
-  /**
-   * Lower numbers come first. The first 3 are on the home page.
-   */
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -200,6 +201,7 @@ export interface Project {
 export interface Media {
   id: number;
   alt?: string | null;
+  folder?: (number | null) | MediaFolder;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -216,50 +218,64 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-folders".
+ */
+export interface MediaFolder {
+  id: number;
+  name: string;
+  section?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Drag a row to change the order. The first 4 jobs are on the home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "resume".
  */
 export interface Resume {
   id: number;
+  _order?: string | null;
   category: 'education' | 'experience';
   year: string;
   title: string;
   desc?: string | null;
   rate?: string | null;
-  /**
-   * Lower numbers come first. The first 2 jobs are on the home page.
-   */
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Drag a row to change the order. The first 4 are on the home page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "certifications".
  */
 export interface Certification {
   id: number;
+  _order?: string | null;
   name: string;
   company?: string | null;
   date?: string | null;
   link?: string | null;
   image?: (number | null) | Media;
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Drag a row to change the order.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "references".
  */
 export interface Reference {
   id: number;
+  _order?: string | null;
   name: string;
   designation?: string | null;
   company?: string | null;
   address?: string | null;
   desc?: string | null;
   image?: (number | null) | Media;
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -339,6 +355,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'media-folders';
+        value: number | MediaFolder;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null);
@@ -403,6 +423,7 @@ export interface MessagesSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   slug?: T;
   category?: T;
@@ -423,7 +444,6 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   view?: T;
   github?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -432,12 +452,12 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "resume_select".
  */
 export interface ResumeSelect<T extends boolean = true> {
+  _order?: T;
   category?: T;
   year?: T;
   title?: T;
   desc?: T;
   rate?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -446,12 +466,12 @@ export interface ResumeSelect<T extends boolean = true> {
  * via the `definition` "certifications_select".
  */
 export interface CertificationsSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
   company?: T;
   date?: T;
   link?: T;
   image?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -460,13 +480,13 @@ export interface CertificationsSelect<T extends boolean = true> {
  * via the `definition` "references_select".
  */
 export interface ReferencesSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
   designation?: T;
   company?: T;
   address?: T;
   desc?: T;
   image?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -476,6 +496,7 @@ export interface ReferencesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  folder?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -489,6 +510,16 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-folders_select".
+ */
+export interface MediaFoldersSelect<T extends boolean = true> {
+  name?: T;
+  section?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -555,7 +586,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Type a skill and press Enter. Known names get their own icon on the website.
+ * Open a group to add, edit or drag its skills. Known names get their icon automatically.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "skills".
@@ -565,7 +596,15 @@ export interface Skill {
   groups?:
     | {
         title: string;
-        skills: string[];
+        skills: {
+          name: string;
+          icon?: string | null;
+          /**
+           * Only if the list above has no fitting icon. A small square PNG works best.
+           */
+          image?: (number | null) | Media;
+          id?: string | null;
+        }[];
         id?: string | null;
       }[]
     | null;
@@ -657,7 +696,14 @@ export interface SkillsSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        skills?: T;
+        skills?:
+          | T
+          | {
+              name?: T;
+              icon?: T;
+              image?: T;
+              id?: T;
+            };
         id?: T;
       };
   updatedAt?: T;

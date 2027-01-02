@@ -140,5 +140,5 @@ Route (app)                Revalidate  Expire
 - [ ] Visual QA pass against the old site at desktop / tablet / mobile widths.
 - [ ] Lighthouse audit — target 95+ performance, 100 accessibility, 100 SEO.
 - [ ] Replace the placeholder Formspree endpoint in `content/site.ts`.
-- [ ] Remove unused assets: `Portfolio_image/{portfolio10.jpg,slider.png}`, `Blog_image/blog.png`, `certificationImage/{udemy2.png,coursera.png,linkedin.png}`, duplicate `image/Nasif Resume New.pdf`, and the leftover CRA scaffold SVGs in `public/`.
+- [ ] Remove the duplicate resume `image/Nasif Resume New.pdf` (`src/seed.ts` still uses it).
 - [ ] Deploy to Vercel and attach the custom domain.

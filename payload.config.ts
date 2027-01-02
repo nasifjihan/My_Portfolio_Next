@@ -9,6 +9,7 @@ import { fileURLToPath } from "url";
 
 import { Certifications } from "./src/collections/Certifications.ts";
 import { MAX_UPLOAD_MB, Media } from "./src/collections/Media.ts";
+import { MediaFolders } from "./src/collections/MediaFolders.ts";
 import { Messages } from "./src/collections/Messages.ts";
 import { Projects } from "./src/collections/Projects.ts";
 import { References } from "./src/collections/References.ts";
@@ -50,14 +51,17 @@ export default buildConfig({
         Icon: "/components/admin/Icon",
       },
       beforeNavLinks: ["/components/admin/NavBrand"],
-      providers: [{ path: "/components/admin/UploadGuard", clientProps: { maxMB: MAX_UPLOAD_MB } }],
+      providers: [
+        { path: "/components/admin/UploadGuard", clientProps: { maxMB: MAX_UPLOAD_MB } },
+        "/components/admin/FormDrawer",
+      ],
       views: {
         dashboard: { Component: "/components/admin/Dashboard" },
       },
     },
   },
   // The order here is the order in the admin sidebar.
-  collections: [Messages, Projects, Resume, Certifications, References, Media, Users],
+  collections: [Messages, Projects, Resume, Certifications, References, Media, MediaFolders, Users],
   globals: [Skills, SiteSettings, About],
   upload: {
     limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024 },

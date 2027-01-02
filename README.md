@@ -39,7 +39,8 @@ Removed from the legacy app: `bootstrap`, `react-bootstrap`, `jquery`, `aos`, `s
 - **Sticky header** that highlights the current page, with a Radix drawer for mobile navigation.
 - **Hero** with a looping blob image, an animated inner ring, and a reduced-motion-aware typewriter
   cycling through roles.
-- **Skills** — groups edited in the CMS, with an icon picked from each skill's name.
+- **Skills** — groups edited in the CMS. A skill gets its icon from its name, from a list, or from an
+  uploaded file.
 - **Resume** — dual-column timeline (Education / Job Experience) with a fixed-offset rail.
 - **References** — a carousel moved by its buttons: three quotes on desktop, two on tablets, one on phones.
 - **Contact** — Zod-validated form (name, phone, email, subject, message) stored in
@@ -120,8 +121,11 @@ Open <http://localhost:3000>.
 Site details, the hero text, skills, the About page, projects, resume, certifications and references are
 edited in the admin panel (`/admin`, or `admin.nasifjihan.com` in production). Contact form messages
 arrive there under **Inbox → Messages**. The
-navigation still lives in `src/content/site.ts`. A skill gets its icon from its name; add new icons in
-`src/lib/skill-icons.ts`.
+navigation still lives in `src/content/site.ts`.
+
+Projects, resume, certifications and references appear on the site in the order of their lists; drag a
+row to change it. A skill with a known name gets its icon by itself. For any other, pick one from the list
+in its row or upload a small PNG; the list is `src/lib/skill-icons.ts`.
 
 `npm run seed` overwrites the matching CMS entries with `src/content/*`, so do not run it against
 production once you have edited content there.
@@ -149,11 +153,18 @@ admin out.
 Uploads can be JPG, PNG, WebP, AVIF or PDF, up to 2 MB each. The limit is `MAX_UPLOAD_MB` in
 `src/collections/Media.ts`. Keep it under 4.5 MB, which is the most Vercel accepts in one request.
 
+Files are kept in folders, which are also the folders on Vercel Blob. A file added from a form starts in
+that section's folder. Moving a file to another folder or renaming the folder moves it on Blob too, so its
+old address stops working.
+
 ### Deploying
 
 Vercel runs `vercel-build`, which applies new migrations from `src/migrations` and syncs the admin
 account (`src/deploy-db.ts`) before building. Preview deployments do this too, so give them their own
 `DATABASE_URI`.
+
+Do not save anything in the admin panel while a deploy with a new migration runs. The previous version
+stays live until the build ends, and it does not know the new tables.
 
 If the build stops with a message about a `dev` row in `payload_migrations`, the tables were once
 created by a local run instead of a migration. Look at the rows in Neon's SQL editor:
