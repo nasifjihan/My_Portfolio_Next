@@ -16,8 +16,8 @@ export const CONTENT_TAGS = {
 export type ContentTag = (typeof CONTENT_TAGS)[keyof typeof CONTENT_TAGS];
 
 /**
- * Invalidate the cached frontend data for the given tags using
- * stale-while-revalidate semantics (the `max` profile).
+ * Invalidate the cached frontend data for the given tags. With `expire: 0` the
+ * next visit waits for the new content instead of showing the old page once more.
  *
  * Safe to call outside the Next.js server runtime (e.g. from the seed script):
  * the dynamic import and the call are both guarded, so seeding never crashes
@@ -26,7 +26,7 @@ export type ContentTag = (typeof CONTENT_TAGS)[keyof typeof CONTENT_TAGS];
 export async function revalidateContent(tags: ContentTag[]): Promise<void> {
   try {
     const { revalidateTag } = await import("next/cache");
-    for (const tag of tags) revalidateTag(tag, "max");
+    for (const tag of tags) revalidateTag(tag, { expire: 0 });
   } catch {
     // Not running inside the Next.js server runtime — nothing to revalidate.
   }

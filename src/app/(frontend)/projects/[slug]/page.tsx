@@ -8,6 +8,10 @@ import { NeoLink } from "@/components/ui/NeoButton";
 import Section from "@/components/ui/Section";
 import { getProjectBySlug, getProjects } from "@/lib/payload";
 
+// Without this, every project page answers with a server error once the site settings or a
+// media file are saved: Next then rebuilds the route's shared shell, and ours is empty.
+export const instant = false;
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));

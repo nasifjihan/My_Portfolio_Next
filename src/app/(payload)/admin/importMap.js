@@ -1,4 +1,3 @@
-import { default as default_d7a2b700e2638bde6273773fc4a30f71 } from '../../../components/admin/EditCell'
 import { default as default_dfe4008080d895d460898c3a6155e9ba } from '../../../components/admin/Icon'
 import { default as default_91a09b539d3c86b0aebf520e7564ce08 } from '../../../components/admin/Logo'
 import { default as default_d7dd6c791c113ce8ff240c7282294e70 } from '../../../components/admin/NavBrand'
@@ -9,7 +8,6 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 
 /** @type import('payload').ImportMap */
 export const importMap = {
-  "/components/admin/EditCell#default": default_d7a2b700e2638bde6273773fc4a30f71,
   "/components/admin/Icon#default": default_dfe4008080d895d460898c3a6155e9ba,
   "/components/admin/Logo#default": default_91a09b539d3c86b0aebf520e7564ce08,
   "/components/admin/NavBrand#default": default_d7dd6c791c113ce8ff240c7282294e70,

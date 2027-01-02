@@ -1,11 +1,4 @@
-import {
-  FaGithub,
-  FaLinkedinIn,
-  FaFacebookF,
-  FaYoutube,
-  FaInstagram,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa6";
 import { HiOutlineMail } from "react-icons/hi";
 import type { IconType } from "react-icons";
 
@@ -22,7 +15,7 @@ export const site = {
   role: "MERN Stack Developer",
   tagline: "a MERN Developer.",
   rotatingTaglines: [" MERN Developer.", " Frontend Developer."],
-  url: "https://nasifjihan.onrender.com",
+  url: "https://www.nasifjihan.com",
   email: "nasifzeehan1@gmail.com",
   phone: "+8801983794542",
   resumeUrl: "/resume.pdf",
@@ -36,8 +29,7 @@ export const site = {
 export const heroCopy = {
   greeting: "Hi, I'm",
   resumeLabel: "MY RESUME",
-  socialLabel: "FIND WITH ME",
-  findMe: "MY RESUME",
+  socialLabel: "FIND ME ON",
 } as const;
 
 export const navLinks = [
@@ -74,20 +66,6 @@ export const socials: SocialLink[] = [
   },
 ];
 
-export const heroSocials = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/nasifjihan",
-    icon: FaFacebookF,
-  },
-  { label: "Github", href: "https://github.com/nasifjihan", icon: FaGithub },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/nasifjihan",
-    icon: FaLinkedinIn,
-  },
-];
-
 /** Links used by the Person JSON-LD block in the root layout. */
 export const profileLinks = [
   "https://www.facebook.com/nasifjihan",
@@ -96,8 +74,5 @@ export const profileLinks = [
   "https://www.youtube.com/@nasifjihan",
   "https://www.linkedin.com/in/nasifjihan",
   "https://github.com/nasifjihan",
-  "https://nasifjihan.onrender.com",
+  "https://www.nasifjihan.com",
 ];
-
-/** Icons that are exported so they are not flagged as unused imports. */
-export const brandIcons = { FaYoutube, FaInstagram, FaXTwitter };

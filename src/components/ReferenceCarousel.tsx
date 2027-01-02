@@ -94,7 +94,8 @@ export default function ReferenceCarousel({ references }: { references: Referenc
               <FaChevronLeft aria-hidden />
             </NeoButton>
 
-            <div className="flex items-center gap-2">
+            {/* Each button is larger than its dot, so it is easy to tap. */}
+            <div className="flex items-center">
               {Array.from({ length: lastSlide + 1 }, (_, page) => (
                 <button
                   key={page}
@@ -102,11 +103,15 @@ export default function ReferenceCarousel({ references }: { references: Referenc
                   onClick={() => move(page)}
                   aria-label={`Go to reference ${page + 1}`}
                   aria-current={page === current ? "true" : undefined}
-                  className={cn(
-                    "size-2.5 cursor-pointer rounded-full bg-line transition-colors hover:bg-brand/60",
-                    page === current && "bg-brand",
-                  )}
-                />
+                  className="group grid h-11 w-6 cursor-pointer place-items-center"
+                >
+                  <span
+                    className={cn(
+                      "size-2.5 rounded-full bg-line transition-colors group-hover:bg-brand/60",
+                      page === current && "bg-brand",
+                    )}
+                  />
+                </button>
               ))}
             </div>
 

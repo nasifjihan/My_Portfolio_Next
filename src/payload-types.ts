@@ -161,7 +161,6 @@ export interface Message {
  */
 export interface Project {
   id: number;
-  _order?: string | null;
   title: string;
   slug: string;
   category: string;
@@ -185,6 +184,10 @@ export interface Project {
    * Leave empty to hide the link, for example for a private repository.
    */
   github?: string | null;
+  /**
+   * Lower numbers come first. The first 3 are on the home page.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -217,12 +220,15 @@ export interface Media {
  */
 export interface Resume {
   id: number;
-  _order?: string | null;
   category: 'education' | 'experience';
   year: string;
   title: string;
   desc?: string | null;
   rate?: string | null;
+  /**
+   * Lower numbers come first. The first 2 jobs are on the home page.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -232,12 +238,12 @@ export interface Resume {
  */
 export interface Certification {
   id: number;
-  _order?: string | null;
   name: string;
   company?: string | null;
   date?: string | null;
   link?: string | null;
   image?: (number | null) | Media;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -247,13 +253,13 @@ export interface Certification {
  */
 export interface Reference {
   id: number;
-  _order?: string | null;
   name: string;
   designation?: string | null;
   company?: string | null;
   address?: string | null;
   desc?: string | null;
   image?: (number | null) | Media;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -397,7 +403,6 @@ export interface MessagesSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
-  _order?: T;
   title?: T;
   slug?: T;
   category?: T;
@@ -418,6 +423,7 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   view?: T;
   github?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -426,12 +432,12 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "resume_select".
  */
 export interface ResumeSelect<T extends boolean = true> {
-  _order?: T;
   category?: T;
   year?: T;
   title?: T;
   desc?: T;
   rate?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -440,12 +446,12 @@ export interface ResumeSelect<T extends boolean = true> {
  * via the `definition` "certifications_select".
  */
 export interface CertificationsSelect<T extends boolean = true> {
-  _order?: T;
   name?: T;
   company?: T;
   date?: T;
   link?: T;
   image?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -454,13 +460,13 @@ export interface CertificationsSelect<T extends boolean = true> {
  * via the `definition` "references_select".
  */
 export interface ReferencesSelect<T extends boolean = true> {
-  _order?: T;
   name?: T;
   designation?: T;
   company?: T;
   address?: T;
   desc?: T;
   image?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -549,7 +555,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Add a skill, then optionally pick its icon. Known names like "React JS" get the right icon automatically.
+ * Type a skill and press Enter. Known names get their own icon on the website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "skills".
@@ -559,88 +565,7 @@ export interface Skill {
   groups?:
     | {
         title: string;
-        skills: {
-          name: string;
-          /**
-           * Leave empty to use the icon detected from the name.
-           */
-          icon?:
-            | (
-                | 'html'
-                | 'css'
-                | 'scss'
-                | 'javascript'
-                | 'typescript'
-                | 'react'
-                | 'next'
-                | 'vue'
-                | 'angular'
-                | 'redux'
-                | 'tanstackquery'
-                | 'bootstrap'
-                | 'tailwind'
-                | 'materialui'
-                | 'antdesign'
-                | 'shadcn'
-                | 'recharts'
-                | 'echarts'
-                | 'aos'
-                | 'vite'
-                | 'node'
-                | 'express'
-                | 'nest'
-                | 'python'
-                | 'sql'
-                | 'mongodb'
-                | 'mongoose'
-                | 'postgresql'
-                | 'mysql'
-                | 'prisma'
-                | 'redis'
-                | 'firebase'
-                | 'supabase'
-                | 'graphql'
-                | 'restapi'
-                | 'socketio'
-                | 'jwt'
-                | 'cloudinary'
-                | 'nodemailer'
-                | 'docker'
-                | 'kubernetes'
-                | 'nginx'
-                | 'cicd'
-                | 'git'
-                | 'github'
-                | 'gitlab'
-                | 'vscode'
-                | 'devtools'
-                | 'postman'
-                | 'hoppscotch'
-                | 'oauth'
-                | 'bcrypt'
-                | 'axios'
-                | 'zod'
-                | 'jira'
-                | 'jest'
-                | 'cypress'
-                | 'clickup'
-                | 'netlify'
-                | 'vercel'
-                | 'render'
-                | 'linux'
-                | 'figma'
-                | 'adobexd'
-                | 'adobephotoshop'
-                | 'adobeillustrator'
-                | 'adobepremierepro'
-                | 'adobeaftereffect'
-                | 'msoffice'
-                | 'sketch'
-                | 'canva'
-              )
-            | null;
-          id?: string | null;
-        }[];
+        skills: string[];
         id?: string | null;
       }[]
     | null;
@@ -732,13 +657,7 @@ export interface SkillsSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        skills?:
-          | T
-          | {
-              name?: T;
-              icon?: T;
-              id?: T;
-            };
+        skills?: T;
         id?: T;
       };
   updatedAt?: T;
